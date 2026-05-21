@@ -1,4 +1,10 @@
 export const bernoulliSimulation = () => {
+  const cfg = {
+    neckRatio: 0.35, // 0.15 - 0.55 (how narrow the throat is, as fraction of wide radius)
+    flowSpeed: 80,   // base flow speed in wide section
+    particleCount: 140,
+  };
+
   const particles: { x: number; y: number; vy: number; trail: { x: number; y: number }[]; alpha: number }[] = [];
 
   const initParticle = (xPos?: number) => ({
@@ -9,40 +15,54 @@ export const bernoulliSimulation = () => {
     alpha: 0.5 + Math.random() * 0.5,
   });
 
-  for (let i = 0; i < 140; i++) particles.push(initParticle(Math.random() * 800));
+  for (let i = 0; i < cfg.particleCount; i++) particles.push(initParticle(Math.random() * 800));
 
   let waveTime = 0;
 
+  const setParams = (params: Record<string, number>) => {
+    if (params.neckRatio !== undefined) cfg.neckRatio = params.neckRatio;
+    if (params.flowSpeed !== undefined) cfg.flowSpeed = params.flowSpeed;
+  };
+
+  const getParams = () => ({ ...cfg });
+
   const getMaxOffset = (x: number, width: number): number => {
+    const wideR = 80;
+    const narrowR = Math.round(wideR * cfg.neckRatio);
     const narrowStart = width * 0.35;
     const narrowEnd = width * 0.65;
     const transitionLen = width * 0.12;
-    if (x > narrowStart && x < narrowEnd) return 28;
+    if (x > narrowStart && x < narrowEnd) return narrowR;
     if (x > narrowStart - transitionLen && x <= narrowStart) {
       const t = (x - (narrowStart - transitionLen)) / transitionLen;
-      return 80 - 52 * t;
+      return wideR - (wideR - narrowR) * t;
     }
     if (x >= narrowEnd && x < narrowEnd + transitionLen) {
       const t = (x - narrowEnd) / transitionLen;
-      return 28 + 52 * t;
+      return narrowR + (wideR - narrowR) * t;
     }
-    return 80;
+    return wideR;
   };
 
   const getVelocity = (x: number, width: number): number => {
+    const wideR = 80;
+    const narrowR = Math.round(wideR * cfg.neckRatio);
+    // Continuity: A1*v1 = A2*v2  => v_narrow = v_wide * (wideR/narrowR)
+    const vWide = cfg.flowSpeed;
+    const vNarrow = vWide * (wideR / narrowR);
     const narrowStart = width * 0.35;
     const narrowEnd = width * 0.65;
     const transitionLen = width * 0.12;
-    if (x > narrowStart && x < narrowEnd) return 270;
+    if (x > narrowStart && x < narrowEnd) return vNarrow;
     if (x > narrowStart - transitionLen && x <= narrowStart) {
       const t = (x - (narrowStart - transitionLen)) / transitionLen;
-      return 80 + 190 * t;
+      return vWide + (vNarrow - vWide) * t;
     }
     if (x >= narrowEnd && x < narrowEnd + transitionLen) {
       const t = (x - narrowEnd) / transitionLen;
-      return 270 - 190 * t;
+      return vNarrow + (vWide - vNarrow) * t;
     }
-    return 80;
+    return vWide;
   };
 
   const update = (deltaTime: number, width: number, _height: number) => {
@@ -64,11 +84,13 @@ export const bernoulliSimulation = () => {
   };
 
   const drawPipePath = (ctx: CanvasRenderingContext2D, width: number, cy: number, sign: number) => {
+    const wideR = 80;
+    const narrowR = Math.round(wideR * cfg.neckRatio);
     const narrowStart = width * 0.35;
     const narrowEnd = width * 0.65;
     const transitionLen = width * 0.12;
-    const outer = 80 * sign;
-    const inner = 28 * sign;
+    const outer = wideR * sign;
+    const inner = narrowR * sign;
 
     ctx.beginPath();
     ctx.moveTo(0, cy + outer);
@@ -89,15 +111,18 @@ export const bernoulliSimulation = () => {
 
   const draw = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
     const cy = height / 2;
+    const wideR = 80;
+    const narrowR = Math.round(wideR * cfg.neckRatio);
     const narrowStart = width * 0.35;
     const narrowEnd = width * 0.65;
     const transitionLen = width * 0.12;
+    const vNarrow = cfg.flowSpeed * (wideR / narrowR);
+    const pDrop = 0.5 * 1000 * (vNarrow * vNarrow - cfg.flowSpeed * cfg.flowSpeed) / 1e4;
 
-    // Background
     ctx.fillStyle = '#04060c';
     ctx.fillRect(0, 0, width, height);
 
-    // Pressure gradient inside pipe
+    // Pressure gradient inside
     const pgGrad = ctx.createLinearGradient(0, 0, width, 0);
     pgGrad.addColorStop(0, 'rgba(59, 130, 246, 0.18)');
     pgGrad.addColorStop((narrowStart - transitionLen / 2) / width, 'rgba(59, 130, 246, 0.16)');
@@ -105,22 +130,20 @@ export const bernoulliSimulation = () => {
     pgGrad.addColorStop((narrowEnd + transitionLen / 2) / width, 'rgba(59, 130, 246, 0.16)');
     pgGrad.addColorStop(1, 'rgba(59, 130, 246, 0.18)');
 
-    // Pipe fill region (both halves)
     ctx.save();
     drawPipePath(ctx, width, cy, 1);
-    ctx.lineTo(width, cy - 80);
-    // Draw top as reverse
-    ctx.lineTo(narrowEnd + transitionLen, cy - 80);
-    ctx.bezierCurveTo(narrowEnd, cy - 80, narrowEnd + transitionLen / 2, cy - 28, narrowEnd, cy - 28);
-    ctx.lineTo(narrowStart, cy - 28);
-    ctx.bezierCurveTo(narrowStart - transitionLen / 2, cy - 28, narrowStart, cy - 80, narrowStart - transitionLen, cy - 80);
-    ctx.lineTo(0, cy - 80);
+    ctx.lineTo(width, cy - wideR);
+    ctx.lineTo(narrowEnd + transitionLen, cy - wideR);
+    ctx.bezierCurveTo(narrowEnd, cy - wideR, narrowEnd + transitionLen / 2, cy - narrowR, narrowEnd, cy - narrowR);
+    ctx.lineTo(narrowStart, cy - narrowR);
+    ctx.bezierCurveTo(narrowStart - transitionLen / 2, cy - narrowR, narrowStart, cy - wideR, narrowStart - transitionLen, cy - wideR);
+    ctx.lineTo(0, cy - wideR);
     ctx.closePath();
     ctx.fillStyle = pgGrad;
     ctx.fill();
     ctx.restore();
 
-    // Pipe walls (top and bottom)
+    // Pipe walls
     [1, -1].forEach(sign => {
       ctx.shadowBlur = 10;
       ctx.shadowColor = 'rgba(100, 116, 139, 0.4)';
@@ -137,7 +160,6 @@ export const bernoulliSimulation = () => {
       const hue = isFast ? 0 : 210;
       const col = `hsl(${hue}, 85%, 65%)`;
 
-      // Trail
       if (p.trail.length > 1) {
         ctx.strokeStyle = `hsla(${hue}, 85%, 65%, 0.3)`;
         ctx.lineWidth = 1.5;
@@ -149,7 +171,6 @@ export const bernoulliSimulation = () => {
         ctx.stroke();
       }
 
-      // Particle
       ctx.shadowBlur = isFast ? 10 : 0;
       ctx.shadowColor = col;
       ctx.fillStyle = col;
@@ -159,48 +180,51 @@ export const bernoulliSimulation = () => {
     });
     ctx.shadowBlur = 0;
 
-    // Pressure gauge tubes (vertical)
+    // Pressure gauge tubes
     const gaugePositions = [
-      { x: width * 0.15, label: 'High P', isFast: false },
-      { x: width * 0.5, label: 'Low P', isFast: true },
-      { x: width * 0.85, label: 'High P', isFast: false },
+      { x: width * 0.15, label: 'P₁ (high)', v: cfg.flowSpeed, isFast: false },
+      { x: width * 0.5, label: 'P₂ (low)', v: vNarrow, isFast: true },
+      { x: width * 0.85, label: 'P₁ (high)', v: cfg.flowSpeed, isFast: false },
     ];
     gaugePositions.forEach(g => {
-      const tubeH = 55;
-      const fluidH = g.isFast ? tubeH * 0.3 : tubeH * 0.9;
+      const tubeH = 70;
+      const maxV = vNarrow;
+      const ratio = Math.min(1, g.v / maxV);
+      const fluidH = g.isFast ? tubeH * 0.2 : tubeH * Math.min(0.95, ratio * 1.2);
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(g.x - 6, cy - 80 - tubeH, 12, tubeH);
+      ctx.strokeRect(g.x - 8, cy - wideR - tubeH, 16, tubeH);
 
-      const fGrad = ctx.createLinearGradient(0, cy - 80 - fluidH, 0, cy - 80);
+      const fGrad = ctx.createLinearGradient(0, cy - wideR - fluidH, 0, cy - wideR);
       fGrad.addColorStop(0, g.isFast ? 'rgba(248,113,113,0.5)' : 'rgba(96,165,250,0.7)');
       fGrad.addColorStop(1, g.isFast ? 'rgba(248,113,113,0.8)' : 'rgba(37,99,235,0.9)');
       ctx.fillStyle = fGrad;
-      ctx.fillRect(g.x - 5, cy - 80 - fluidH, 10, fluidH);
+      ctx.fillRect(g.x - 7, cy - wideR - fluidH, 14, fluidH);
 
       ctx.font = '10px Outfit';
       ctx.textAlign = 'center';
       ctx.fillStyle = g.isFast ? '#f87171' : '#60a5fa';
-      ctx.fillText(g.label, g.x, cy - 80 - tubeH - 6);
+      ctx.fillText(g.label, g.x, cy - wideR - tubeH - 6);
+      ctx.fillStyle = 'rgba(148,163,184,0.6)';
+      ctx.fillText(`v=${g.v.toFixed(0)}`, g.x, cy - wideR - tubeH - 18);
     });
     ctx.textAlign = 'left';
 
     // Info panel
     ctx.fillStyle = 'rgba(4, 6, 12, 0.85)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 280, 64, 10) ?? ctx.rect(14, 14, 280, 64);
+    (ctx as any).roundRect?.(14, 14, 300, 80, 10) ?? ctx.rect(14, 14, 300, 80);
     ctx.fill();
     ctx.font = 'bold 12px Outfit';
     ctx.fillStyle = '#60a5fa';
     ctx.fillText("Bernoulli's Principle", 26, 34);
     ctx.font = '11px Outfit';
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
-    ctx.fillText('P + ½ρv² + ρgh = const', 26, 52);
-    ctx.fillStyle = '#f87171';
-    ctx.fillText('● Fast (low P)', 26, 68);
-    ctx.fillStyle = '#60a5fa';
-    ctx.fillText('              ● Slow (high P)', 26, 68);
+    ctx.fillText(`A₁v₁ = A₂v₂ (continuity)`, 26, 50);
+    ctx.fillText(`v₁=${cfg.flowSpeed.toFixed(0)}  v₂=${vNarrow.toFixed(0)} px/s`, 26, 64);
+    ctx.fillStyle = Math.abs(pDrop) > 0 ? '#f87171' : '#60a5fa';
+    ctx.fillText(`ΔP ∝ ½ρ(v₂²-v₁²) = ${pDrop.toFixed(2)} units`, 26, 78);
   };
 
-  return { update, draw };
+  return { update, draw, setParams, getParams };
 };
