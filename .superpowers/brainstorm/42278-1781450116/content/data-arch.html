@@ -1,0 +1,45 @@
+<h2>Section 1: Data Architecture</h2>
+
+<div class="mockup">
+  <div class="mockup-header">New Phenomenon Data Shape</div>
+  <div class="mockup-body" style="padding: 16px; font-family: monospace; font-size: 13px; line-height: 1.6; color: #e2e8f0;">
+    <pre style="margin:0; white-space: pre-wrap;">
+<span style="color: #60a5fa;">interface</span> <span style="color: #34d399;">Phenomenon</span> {
+  <span style="color: #94a3b8;">// Existing (unchanged)</span>
+  id: <span style="color: #c084fc;">string</span>;
+  title: <span style="color: #c084fc;">string</span>;
+  description: <span style="color: #c084fc;">string</span>;
+  category: <span style="color: #c084fc;">string</span>;
+  equation: <span style="color: #c084fc;">string</span>;
+  equationVars?: <span style="color: #34d399;">EquationVar</span>[];
+  controls?: <span style="color: #34d399;">ControlDef</span>[];
+  references?: <span style="color: #34d399;">Reference</span>[];
+
+  <span style="color: #94a3b8;">// ✨ NEW</span>
+  explanationSections?: <span style="color: #34d399;">ExplanationSection</span>[];
+  canvasAnnotations?: <span style="color: #34d399;">AnnotationDef</span>[];
+}
+
+<span style="color: #60a5fa;">interface</span> <span style="color: #34d399;">ExplanationSection</span> {
+  title: <span style="color: #c084fc;">string</span>;     <span style="color: #6b7280;">// "What determines the period?"</span>
+  content: <span style="color: #c084fc;">string</span>;   <span style="color: #6b7280;">// Prose with key insight</span>
+  type: <span style="color: #c084fc;">'insight'</span> | <span style="color: #c084fc;">'walkthrough'</span> | <span style="color: #c084fc;">'real-world'</span> | <span style="color: #c084fc;">'edge-case'</span>;
+}
+
+<span style="color: #60a5fa;">interface</span> <span style="color: #34d399;">AnnotationDef</span> {
+  id: <span style="color: #c084fc;">string</span>;         <span style="color: #6b7280;">// Matches sim's annotation key</span>
+  label: <span style="color: #c084fc;">string</span>;      <span style="color: #6b7280;">// "Tension", "Velocity", etc.</span>
+  description: <span style="color: #c084fc;">string</span>; <span style="color: #6b7280;">// Tooltip on hover</span>
+}</pre>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Key Design Choices</h3>
+  <ul>
+    <li><strong>Data-driven explanations</strong> — prose lives in data/phenomena.ts, not sim code</li>
+    <li><strong>Controls already exist</strong> — just need ControlDef[] filled for all 37 sims</li>
+    <li><strong>Annotations = <em>what</em> labels exist</strong> — the <em>where</em> comes from each sim's runtime state</li>
+    <li><strong>Backward compat</strong> — existing fields unchanged, old phenomena still work</li>
+  </ul>
+</div>

@@ -1,0 +1,89 @@
+<h2>Section 3: Explanation &amp; Annotation UI</h2>
+
+<div class="section">
+  <h3>Rich Explanation Sections (Side Panel)</h3>
+  <p>New collapsible section in the right panel after the equation, with type icons:</p>
+  <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
+    <div style="background: #1e293b; border-left: 3px solid #fbbf24; padding: 12px; border-radius: 0 8px 8px 0;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 16px;">💡</span>
+        <span style="font-weight: bold; color: #fbbf24;">Key Insight</span>
+      </div>
+      <div style="color: #94a3b8; font-size: 13px; margin-top: 4px;">
+        "The period doesn't depend on mass — a heavier pendulum swings just as fast as a light one of the same length."
+      </div>
+    </div>
+    <div style="background: #1e293b; border-left: 3px solid #60a5fa; padding: 12px; border-radius: 0 8px 8px 0;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 16px;">👣</span>
+        <span style="font-weight: bold; color: #60a5fa;">Step-by-Step</span>
+      </div>
+      <div style="color: #94a3b8; font-size: 13px; margin-top: 4px;">
+        "1. Gravity pulls the mass down → 2. The rope restricts motion to an arc → 3. The mass swings past equilibrium → 4. Inertia carries it to the other side → repeat"
+      </div>
+    </div>
+    <div style="background: #1e293b; border-left: 3px solid #34d399; padding: 12px; border-radius: 0 8px 8px 0;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 16px;">🌍</span>
+        <span style="font-weight: bold; color: #34d399;">Real-World</span>
+      </div>
+      <div style="color: #94a3b8; font-size: 13px; margin-top: 4px;">
+        "Pendulums were used in early seismometers to detect earthquakes. Foucault's pendulum (1851) demonstrated Earth's rotation."
+      </div>
+    </div>
+    <div style="background: #1e293b; border-left: 3px solid #f472b6; padding: 12px; border-radius: 0 8px 8px 0;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 16px;">⚠️</span>
+        <span style="font-weight: bold; color: #f472b6;">Edge Case</span>
+      </div>
+      <div style="color: #94a3b8; font-size: 13px; margin-top: 4px;">
+        "At large angles (&gt;15°), the small-angle approximation (sin θ ≈ θ) breaks down — the period becomes amplitude-dependent."
+      </div>
+    </div>
+  </div>
+  <p>Styled as a collapsible accordion, same visual pattern as Interactive Parameters / Verified Sources.</p>
+</div>
+
+<hr style="border-color: #ffffff10; margin: 20px 0;">
+
+<div class="section">
+  <h3>Canvas Annotations + Tooltips</h3>
+  <p>Each sim's <code>getAnnotations()</code> returns label positions. A new <code>AnnotationOverlay</code> component renders them:</p>
+  <div style="background: #1e293b; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 12px; line-height: 1.6; color: #e2e8f0; margin: 12px 0;">
+    <span style="color: #6b7280;">// getAnnotations() →</span><br>
+    [<br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;{ id: </span><span style="color: #f472b6;">'velocity'</span>, x: <span style="color: #f472b6;">300</span>, y: <span style="color: #f472b6;">200</span>,<br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;&nbsp;&nbsp;label: </span><span style="color: #f472b6;">'Velocity (v)'</span>,<br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;&nbsp;&nbsp;color: </span><span style="color: #f472b6;">'#34d399'</span>,<br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;&nbsp;&nbsp;description: </span><span style="color: #f472b6;">'Tangential velocity of the pendulum bob. Max at bottom, zero at peaks.'</span><br>
+    },<br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;{ id: </span><span style="color: #f472b6;">'restoring-force'</span>, ... }<br>
+    ]
+  </div>
+  <p><strong>Behavior:</strong></p>
+  <ul>
+    <li>Annotations rendered as small labels near their (x,y) on canvas</li>
+    <li>Mouse hover within 20px of an annotation → floating tooltip with description</li>
+    <li>Tooltip rendered as a DOM overlay (not canvas) for crisp text</li>
+    <li>Support for click-to-pin tooltips open</li>
+  </ul>
+</div>
+
+<hr style="border-color: #ffffff10; margin: 20px 0;">
+
+<div class="section">
+  <h3>Component Map</h3>
+  <div style="display: flex; gap: 4px; font-family: monospace; font-size: 13px; background: #1e293b; padding: 16px; border-radius: 8px; overflow-x: auto;">
+    <pre style="margin:0; color: #e2e8f0;">
+<span style="color: #60a5fa;">App.tsx</span>              <span style="color: #6b7280;">← state, modal, layout</span>
+├── <span style="color: #34d399;">SimulationCanvas</span>   <span style="color: #6b7280;">← RAF loop, resize, mouse events</span>
+│   └── <span style="color: #34d399;">AnnotationOverlay</span> <span style="color: #6b7280;">← ✨ tooltip DOM layer on top of canvas</span>
+└── <span style="color: #34d399;">Side Panel</span>
+    ├── Title / Description
+    ├── Equation + Var Legend
+    ├── <span style="color: #34d399;">ExplanationAccordion</span>  <span style="color: #6b7280;">← ✨ collapsible insight blocks</span>
+    ├── Interactive Parameters
+    └── Verified Sources
+    </pre>
+  </div>
+</div>

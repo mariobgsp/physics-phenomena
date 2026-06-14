@@ -1,0 +1,50 @@
+<h2>3 Approaches to the Upgrade</h2>
+<p class="subtitle">Animation + Controls for all 37 sims + Rich explanations</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Incremental Per-Sim Enhancement</h3>
+      <p>Work through each of the 37 simulations one-by-one. Each gets custom controls, custom explanation text, and tailored animation polish.</p>
+      <div class="pros-cons" style="margin-top: 12px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Each sim gets bespoke treatment</li><li>No infrastructure overhead</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>37× repetition → inconsistent</li><li>Hard to maintain long-term</li><li>Massive LOC churn</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Infrastructure-First + Batch Apply</h3>
+      <p>Build shared systems first, then apply them across all sims in batches by category.</p>
+      <div class="section" style="margin-top: 12px;">
+        <p><strong>Infrastructure layer:</strong></p>
+        <ul>
+          <li>Rich info panel component (Markdown-style explanation blocks)</li>
+          <li>Canvas annotation system (labeled force vectors, tooltips)</li>
+          <li>Control generation pattern from <code>ControlDef[]</code> data</li>
+          <li>Shared animation helpers (particle systems, easing, glow effects)</li>
+        </ul>
+        <p style="margin-top: 8px;"><strong>Then:</strong> Extend <code>ControlDef</code> and explanation data, implement per-sim in batches</p>
+      </div>
+      <div class="pros-cons" style="margin-top: 12px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Consistent across all 37 sims</li><li>DRY — shared code reduces bugs</li><li>Easy to add more sims later</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>More upfront design work</li><li>Still need per-sim customization of controls</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Focused Deep-Dive (Recommended)</h3>
+      <p>Pick the 10-12 most impactful sims (1-2 per category) for full upgrades. The rest get lighter treatment — a simpler info panel and 1-2 controls.</p>
+      <div class="pros-cons" style="margin-top: 12px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Higher quality per simulation</li><li>Reasonable scope for implementation</li><li>Identifies patterns before scaling</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Some sims get less love</li><li>Leaves work for later rounds</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

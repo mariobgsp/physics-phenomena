@@ -1,0 +1,66 @@
+<h2>Section 2: Control &amp; Animation Infrastructure</h2>
+
+<div class="section">
+  <h3>Control System — Reduce Boilerplate</h3>
+  <p>Currently each sim hand-rolls <code>setParams</code> with if-else blocks. New utility:</p>
+  <div style="background: #1e293b; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 12px; line-height: 1.6; color: #e2e8f0; margin: 12px 0;">
+    <span style="color: #94a3b8;">// src/simulations/utils/controls.ts</span><br>
+    <span style="color: #60a5fa;">export function</span> <span style="color: #34d399;">createParams</span>&lt;T <span style="color: #c084fc;">extends Record&lt;string, number&gt;</span>&gt;(<br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;defaults: T,</span><br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;mappings?: Partial&lt;Record&lt;keyof T, (val: number) =&gt; void&gt;&gt;</span><br>
+    ): <span style="color: #34d399;">ParamManager</span>&lt;T&gt; { ... }
+  </div>
+  <p><strong>For simple sims</strong> (gravity, waves, etc.):</p>
+  <div style="background: #1e293b; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 12px; line-height: 1.6; color: #e2e8f0; margin: 12px 0;">
+    <span style="color: #60a5fa;">const</span> params = createParams({ speed: <span style="color: #f472b6;">1</span>, size: <span style="color: #f472b6;">50</span> });<br>
+    <span style="color: #60a5fa;">const</span> speed = params.get(<span style="color: #34d399;">'speed'</span>); <span style="color: #6b7280;">// → 1</span>
+  </div>
+  <p><strong>For complex sims</strong> (pendulum, spring): keep custom setParams, but use mappings for derivative state.</p>
+</div>
+
+<div class="section">
+  <h3>Animation Infrastructure — Shared Utils</h3>
+  <p>New files at <code>src/simulations/utils/</code>:</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;">
+    <div style="background: #1e293b; border-radius: 8px; padding: 12px; flex: 1; min-width: 200px;">
+      <div style="color: #34d399; font-weight: bold;">particles.ts</div>
+      <div style="color: #94a3b8; font-size: 12px; margin-top: 4px;">Spawn/handle particle systems, sparks, debris for collisions, friction heat, etc.</div>
+    </div>
+    <div style="background: #1e293b; border-radius: 8px; padding: 12px; flex: 1; min-width: 200px;">
+      <div style="color: #34d399; font-weight: bold;">effects.ts</div>
+      <div style="color: #94a3b8; font-size: 12px; margin-top: 4px;">Easy glow, shadow, gradient helpers; trail rendering; motion blur</div>
+    </div>
+    <div style="background: #1e293b; border-radius: 8px; padding: 12px; flex: 1; min-width: 200px;">
+      <div style="color: #34d399; font-weight: bold;">easing.ts</div>
+      <div style="color: #94a3b8; font-size: 12px; margin-top: 4px;">Smooth interpolation for parameter transitions (lerp, easeInOut, spring)</div>
+    </div>
+    <div style="background: #1e293b; border-radius: 8px; padding: 12px; flex: 1; min-width: 200px;">
+      <div style="color: #34d399; font-weight: bold;">annotations.ts</div>
+      <div style="color: #94a3b8; font-size: 12px; margin-top: 4px;">Standard rendering for labeled vectors, tooltips, highlighted quantities</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>SimulationCanvas Enhancements</h3>
+  <ul>
+    <li><strong>Hover detection</strong> — track mouse coords, expose <code>mouseX/mouseY</code> to sim</li>
+    <li><strong>Smooth param transitions</strong> — lerp between old/new control values instead of snapping</li>
+    <li><strong>Annotation overlay</strong> — render annotation layer on top of sim canvas</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h3>Per-Sim Adoption Pattern</h3>
+  <p>Each sim adopts a <strong>triple-method interface</strong>:</p>
+  <div style="background: #1e293b; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 12px; line-height: 1.6; color: #e2e8f0; margin: 12px 0;">
+    <span style="color: #60a5fa;">return</span> {<br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;update,           </span><span style="color: #6b7280;">// unchanged — physics step</span><br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;draw,             </span><span style="color: #6b7280;">// unchanged — canvas render</span><br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;setParams,        </span><span style="color: #6b7280;">// unchanged — control values in</span><br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;getParams,        </span><span style="color: #6b7280;">// unchanged — current values out</span><br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;getAnnotations,  </span><span style="color: #6b7280;">// ✨ NEW — returns {x,y,label,color}[]</span><br>
+    <span style="color: #d4d4d4;">&nbsp;&nbsp;onMouseMove,     </span><span style="color: #6b7280;">// ✨ NEW — mouse interactions</span><br>
+    };                                                    <br>
+  </div>
+</div>
