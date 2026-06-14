@@ -3,9 +3,11 @@
   "checkpoint_id": "8720e48539b7",
   "strategy": "manual-commit",
   "branch": "feat/interactive-controls-and-slider-fix",
-  "checkpoints_count": 3,
+  "checkpoints_count": 22,
   "files_touched": [
     "src/App.tsx",
+    "src/components/AnnotationOverlay.tsx",
+    "src/components/ExplanationAccordion.tsx",
     "src/components/SimulationCanvas.tsx",
     "src/data/phenomena.ts",
     "src/simulations/bernoulli.ts",
@@ -20,6 +22,12 @@
     "src/simulations/pendulum.ts",
     "src/simulations/projectile.ts",
     "src/simulations/spring.ts",
+    "src/simulations/utils/annotations.ts",
+    "src/simulations/utils/controls.ts",
+    "src/simulations/utils/easing.ts",
+    "src/simulations/utils/effects.ts",
+    "src/simulations/utils/index.ts",
+    "src/simulations/utils/particles.ts",
     "src/simulations/waves.ts"
   ],
   "sessions": [
@@ -40,13 +48,19 @@
       "transcript": "/87/20e48539b7/2/full.jsonl",
       "content_hash": "/87/20e48539b7/2/content_hash.txt",
       "prompt": "/87/20e48539b7/2/prompt.txt"
+    },
+    {
+      "metadata": "/87/20e48539b7/3/metadata.json",
+      "transcript": "/87/20e48539b7/3/full.jsonl",
+      "content_hash": "/87/20e48539b7/3/content_hash.txt",
+      "prompt": "/87/20e48539b7/3/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 126319,
+    "input_tokens": 980032,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 243968,
-    "output_tokens": 13228,
-    "api_call_count": 16
+    "cache_read_tokens": 22885184,
+    "output_tokens": 99814,
+    "api_call_count": 279
   }
 }
