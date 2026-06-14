@@ -1,0 +1,29 @@
+For each file below, I need to understand:
+1. What initial state variables exist (the top-level `let` or `const` variables that hold simulation state)
+2. What `setParams` does (if it resets state)
+3. What `update` uses from mutable state
+4. What the factory function returns (e.g., `return { update, draw, setParams, ... }`)
+5. Whether the sim already has a restart/reset concept
+
+Files to check (read the FULL content of each):
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/gravity.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/pendulum.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/projectile.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/waves.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/doppler.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/electric_field.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/brownian.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/spring.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/bernoulli.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/lorentz.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/pascal.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/buoyancy.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/ideal_gas.ts
+
+For EACH sim, return:
+- The full list of mutable state variables (let/const that change)
+- What a `restart()` function would need to do to reset the sim to its initial state (before any interaction)
+- The current return statement
+- Any obstacles to adding restart()
+
+Be thorough — I need to write the restart() function for each.
