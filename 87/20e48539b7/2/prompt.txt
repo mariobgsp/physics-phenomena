@@ -1,0 +1,13 @@
+I need to find control key mismatches between phenomena.ts data and sim implementations. 
+
+1. Read /home/mariobgsp/Projects/physics-phenomena/src/data/phenomena.ts and extract ALL `id` and `controls` entries (just the `key` fields from each control). Report the full mapping.
+
+2. For each sim listed below, read the file and report what `setParams` keys it handles:
+   - gravity, pendulum, projectile, waves, doppler, buoyancy, ideal_gas, spring, brownian, bernoulli, electric_field, pascal, lorentz
+
+3. Flag any sim that:
+   - Has controls in phenomena.ts but no `setParams` defined
+   - Has `setParams` that doesn't handle one or more control keys
+   - Has control keys that DON'T match what setParams expects
+
+Return the complete comparison.
