@@ -1,0 +1,55 @@
+{
+  "cli_version": "0.7.5",
+  "checkpoint_id": "960fb1eef357",
+  "session_id": "ses_1394fb9c0ffeeZihiv5l6LpVOR",
+  "strategy": "manual-commit",
+  "created_at": "2026-06-14T17:02:52.654573963Z",
+  "branch": "feat/interactive-controls-and-slider-fix",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".superpowers/brainstorm/42278-1781450116/content/approaches.html",
+    ".superpowers/brainstorm/42278-1781450116/content/control-animation-infra.html",
+    ".superpowers/brainstorm/42278-1781450116/content/data-arch.html",
+    ".superpowers/brainstorm/42278-1781450116/content/explanation-ui.html",
+    ".superpowers/brainstorm/42278-1781450116/content/waiting.html",
+    ".superpowers/brainstorm/42278-1781450116/state/server-info",
+    "docs/superpowers/specs/2026-06-14-physicslab-enhancement-design.md"
+  ],
+  "agent": "OpenCode",
+  "model": "deepseek-v4-flash-free",
+  "turn_id": "67312d8d41db",
+  "token_usage": {
+    "input_tokens": 925491,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 23254784,
+    "output_tokens": 88049,
+    "api_call_count": 274
+  },
+  "session_metrics": {
+    "turn_count": 32
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-06-14T17:02:52.570315879Z",
+    "agent_lines": 428,
+    "agent_removed": 0,
+    "human_added": 216,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 644,
+    "total_lines_changed": 644,
+    "agent_percentage": 66.45962732919256,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 216,
+      "user_lines_removed": 0,
+      "agent_lines_added": 428,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".opencode/plugins/entire.ts": 216
+      }
+    }
+  ]
+}

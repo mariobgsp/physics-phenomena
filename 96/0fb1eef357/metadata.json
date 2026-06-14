@@ -1,0 +1,31 @@
+{
+  "cli_version": "0.7.5",
+  "checkpoint_id": "960fb1eef357",
+  "strategy": "manual-commit",
+  "branch": "feat/interactive-controls-and-slider-fix",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".superpowers/brainstorm/42278-1781450116/content/approaches.html",
+    ".superpowers/brainstorm/42278-1781450116/content/control-animation-infra.html",
+    ".superpowers/brainstorm/42278-1781450116/content/data-arch.html",
+    ".superpowers/brainstorm/42278-1781450116/content/explanation-ui.html",
+    ".superpowers/brainstorm/42278-1781450116/content/waiting.html",
+    ".superpowers/brainstorm/42278-1781450116/state/server-info",
+    "docs/superpowers/specs/2026-06-14-physicslab-enhancement-design.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/96/0fb1eef357/0/metadata.json",
+      "transcript": "/96/0fb1eef357/0/full.jsonl",
+      "content_hash": "/96/0fb1eef357/0/content_hash.txt",
+      "prompt": "/96/0fb1eef357/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 925491,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 23254784,
+    "output_tokens": 88049,
+    "api_call_count": 274
+  }
+}
