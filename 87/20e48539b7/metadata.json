@@ -1,0 +1,40 @@
+{
+  "cli_version": "0.7.5",
+  "checkpoint_id": "8720e48539b7",
+  "strategy": "manual-commit",
+  "branch": "feat/interactive-controls-and-slider-fix",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/App.tsx",
+    "src/components/SimulationCanvas.tsx",
+    "src/data/phenomena.ts",
+    "src/simulations/bernoulli.ts",
+    "src/simulations/brownian.ts",
+    "src/simulations/buoyancy.ts",
+    "src/simulations/doppler.ts",
+    "src/simulations/electric_field.ts",
+    "src/simulations/gravity.ts",
+    "src/simulations/ideal_gas.ts",
+    "src/simulations/lorentz.ts",
+    "src/simulations/pascal.ts",
+    "src/simulations/pendulum.ts",
+    "src/simulations/projectile.ts",
+    "src/simulations/spring.ts",
+    "src/simulations/waves.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/87/20e48539b7/0/metadata.json",
+      "transcript": "/87/20e48539b7/0/full.jsonl",
+      "content_hash": "/87/20e48539b7/0/content_hash.txt",
+      "prompt": "/87/20e48539b7/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 25764,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 120320,
+    "output_tokens": 4883,
+    "api_call_count": 8
+  }
+}

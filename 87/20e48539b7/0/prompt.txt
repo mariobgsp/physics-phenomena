@@ -1,0 +1,26 @@
+For each of these 13 simulation files, read the `setParams` function and tell me:
+1. Does it already reset/restart the sim for ALL param changes? (like gravity now does by always re-dropping the ball)
+2. Or does it only restart on SOME param changes?
+3. What specific restart/reset behavior is missing?
+
+Files:
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/gravity.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/pendulum.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/projectile.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/waves.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/doppler.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/electric_field.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/brownian.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/spring.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/bernoulli.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/lorentz.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/pascal.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/buoyancy.ts
+- /home/mariobgsp/Projects/physics-phenomena/src/simulations/ideal_gas.ts
+
+For each file, just provide:
+- Sim name
+- Currently restarts on ALL changes? (Yes/No)
+- What needs changing (if anything)
+
+Be thorough - read the actual code, don't guess.
