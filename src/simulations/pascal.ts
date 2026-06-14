@@ -1,3 +1,5 @@
+import type { Annotation } from './utils/annotations';
+
 export const pascalSimulation = () => {
   let force1 = 0;
   let time = 0;
@@ -10,6 +12,8 @@ export const pascalSimulation = () => {
   const setParams = (params: Record<string, number>) => {
     if (params.areaRatio !== undefined) cfg.areaRatio = Math.max(1.5, Math.min(6, params.areaRatio));
     if (params.inputForce !== undefined) cfg.inputForce = params.inputForce;
+    time = 0;
+    force1 = 0;
   };
 
   const getParams = () => ({ ...cfg });
@@ -150,5 +154,42 @@ export const pascalSimulation = () => {
     ctx.fillText(`F₁=${force1.toFixed(1)}  →  F₂=${F2.toFixed(1)} N`, 26, 78);
   };
 
-  return { update, draw, setParams, getParams };
+  const restart = () => {
+    time = 0;
+    force1 = 0;
+  };
+
+  const getAnnotations = (): Annotation[] => {
+    const w = typeof window !== 'undefined' ? window.innerWidth : 800;
+    const cx = w / 2;
+    const ratio = cfg.areaRatio;
+    return [
+      {
+        id: 'piston1',
+        x: cx - 80,
+        y: 100,
+        color: '#60a5fa',
+        label: 'A₁ (Small)',
+        description: 'Small piston — input force F₁ applied here',
+      },
+      {
+        id: 'piston2',
+        x: cx + 80,
+        y: 100,
+        color: '#34d399',
+        label: `A₂ (Large) ×${ratio.toFixed(1)}`,
+        description: `Large piston — output force F₂ = F₁ × ${ratio.toFixed(1)} due to pressure equality`,
+      },
+      {
+        id: 'fluid',
+        x: cx,
+        y: 140,
+        color: '#38bdf8',
+        label: 'Hydraulic Fluid',
+        description: 'Confined fluid transmits pressure equally: same P everywhere → mechanical advantage',
+      },
+    ];
+  };
+
+  return { update, draw, setParams, getParams, getAnnotations, restart };
 };

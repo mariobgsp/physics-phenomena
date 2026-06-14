@@ -4,6 +4,7 @@ import { Atom, X, Play, Info, Sigma, SlidersHorizontal, ChevronDown, ChevronUp, 
 import { phenomena } from './data/phenomena';
 import type { Phenomenon, ControlDef } from './data/phenomena';
 import SimulationCanvas from './components/SimulationCanvas';
+import ExplanationAccordion from './components/ExplanationAccordion';
 import { simulationRegistry } from './simulations';
 import 'katex/dist/katex.min.css';
 import { BlockMath } from 'react-katex';
@@ -132,26 +133,30 @@ const App: React.FC = () => {
   const [showControls, setShowControls] = useState(true);
   const [showRefs, setShowRefs] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [simKey, setSimKey] = useState(0);
   const simRef = useRef<any>(null);
 
-  // Create simulation instance when phenomenon changes
+  // Create simulation instance when phenomenon changes or restart is triggered.
+  // Side-effect free: simRef is synced via useEffect below.
   const currentSim = useMemo(() => {
     if (selectedPhenomenon && simulationRegistry[selectedPhenomenon.id]) {
-      const sim = simulationRegistry[selectedPhenomenon.id]();
-      simRef.current = sim;
-      return sim;
+      return simulationRegistry[selectedPhenomenon.id]();
     }
-    simRef.current = null;
     return null;
-  }, [selectedPhenomenon]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedPhenomenon, simKey]);
 
-  // Initialize control values in useEffect (NOT inside useMemo — avoids anti-pattern)
+  // Keep simRef in sync with currentSim (safe: runs after paint, before any user interaction)
+  useEffect(() => {
+    simRef.current = currentSim;
+  }, [currentSim]);
+
+  // Initialize control values — only when phenomenon changes (NOT on restart)
   useEffect(() => {
     if (selectedPhenomenon?.controls) {
       const defaults: Record<string, number> = {};
       selectedPhenomenon.controls.forEach(c => { defaults[c.key] = c.default; });
       setControlValues(defaults);
-      // Apply defaults to the newly created sim
       if (simRef.current?.setParams) {
         simRef.current.setParams(defaults);
       }
@@ -163,7 +168,14 @@ const App: React.FC = () => {
     setShowRefs(false);
   }, [selectedPhenomenon]);
 
-  // ── THE FIX: call setParams directly, not inside setControlValues updater ──
+  // On restart: apply current control values to the freshly created sim (no slider reset)
+  useEffect(() => {
+    if (simKey > 0 && simRef.current?.setParams && Object.keys(controlValues).length > 0) {
+      simRef.current.setParams(controlValues);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [simKey]);
+
   const handleControlChange = useCallback((key: string, value: number) => {
     setControlValues(prev => ({ ...prev, [key]: value }));
     if (simRef.current?.setParams) {
@@ -180,6 +192,10 @@ const App: React.FC = () => {
       simRef.current.setParams(defaults);
     }
   }, [selectedPhenomenon]);
+
+  const handleRestart = useCallback(() => {
+    setSimKey(k => k + 1);
+  }, []);
 
   const filteredPhenomena = useMemo(() => {
     if (!searchQuery.trim()) return phenomena;
@@ -309,9 +325,11 @@ const App: React.FC = () => {
               <div className="flex-grow bg-[#0a0f1a] relative overflow-hidden min-h-[40vh] md:min-h-0">
                 {currentSim ? (
                   <SimulationCanvas
+                    key={simKey}
                     id={selectedPhenomenon.id}
                     onUpdate={(dt, w, h) => currentSim.update ? currentSim.update(dt, w, h) : null}
                     onDraw={(ctx, w, h, t) => currentSim.draw(ctx, w, h, t)}
+                    getAnnotations={currentSim.getAnnotations ? () => currentSim.getAnnotations() : undefined}
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center text-white/20">
@@ -321,6 +339,17 @@ const App: React.FC = () => {
                     </div>
                   </div>
                 )}
+
+                {/* Restart button */}
+                <button
+                  onClick={handleRestart}
+                  className="absolute top-4 right-4 z-20 flex items-center gap-1.5 px-3 py-1.5 bg-slate-800/70 hover:bg-slate-700/80 rounded-lg text-slate-300 hover:text-white text-xs font-medium transition-all border border-white/5 backdrop-blur-sm"
+                  aria-label="Restart simulation"
+                  title="Restart simulation"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Restart
+                </button>
 
                 {/* Equation overlay on canvas */}
                 <div className="absolute bottom-4 left-4 pointer-events-none">
@@ -367,6 +396,11 @@ const App: React.FC = () => {
                       />
                     )}
                   </div>
+
+                  {/* Explanation Sections */}
+                  {selectedPhenomenon.explanationSections && selectedPhenomenon.explanationSections.length > 0 && (
+                    <ExplanationAccordion sections={selectedPhenomenon.explanationSections} />
+                  )}
 
                   {/* Interactive Controls */}
                   {hasControls && (

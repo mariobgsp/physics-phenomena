@@ -1,3 +1,5 @@
+import type { Annotation } from './utils/annotations';
+
 export const lorentzSimulation = () => {
   let time = 0;
   const cfg = {
@@ -176,5 +178,44 @@ export const lorentzSimulation = () => {
     ctx.fillText('               ▶ F (Lorentz)', 26, 98);
   };
 
-  return { update, draw, setParams, getParams };
+  const restart = () => {
+    time = 0;
+    trail.length = 0;
+  };
+
+  const getAnnotations = (): Annotation[] => {
+    const w = typeof window !== 'undefined' ? window.innerWidth : 800;
+    const h = typeof window !== 'undefined' ? window.innerHeight : 600;
+    const cx = w / 2;
+    const cy = h / 2;
+    const r = Math.max(10, Math.min(300, cfg.v0 / Math.max(cfg.omega, 0.1)));
+    return [
+      {
+        id: 'particle',
+        x: cx + r,
+        y: cy,
+        color: '#fbbf24',
+        label: 'e⁻',
+        description: `Charged particle orbiting at radius r = v/ω = ${r.toFixed(0)} px`,
+      },
+      {
+        id: 'orbit',
+        x: cx + r + 25,
+        y: cy - r - 10,
+        color: '#f472b6',
+        label: 'Orbit',
+        description: 'Circular path — Lorentz force bends velocity without changing speed',
+      },
+      {
+        id: 'velocity',
+        x: cx + r + 20,
+        y: cy - 20,
+        color: '#34d399',
+        label: 'v',
+        description: 'Velocity vector — always tangent to the orbit',
+      },
+    ];
+  };
+
+  return { update, draw, setParams, getParams, getAnnotations, restart };
 };

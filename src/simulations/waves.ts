@@ -1,9 +1,73 @@
+import { ParamManager } from './utils/controls';
+import type { Annotation } from './utils/annotations';
+
 export const wavesSimulation = () => {
+  const params = new ParamManager({
+    freq1: 2,
+    freq2: 2.5,
+    amplitude: 50,
+  });
+
   let timeSeconds = 0;
   const sources = [
     { x: 0.3, y: 0.5, freq: 7, phase: 0, hue: 200 },
     { x: 0.7, y: 0.5, freq: 7, phase: 0, hue: 160 },
   ];
+  const initialSources = sources.map(s => ({ ...s }));
+
+  const setParams = (p: Record<string, number>) => {
+    params.set(p);
+    sources[0].freq = params.get('freq1') * 3;
+    sources[1].freq = params.get('freq2') * 3;
+    timeSeconds = 0;
+    sources[0].x = initialSources[0].x;
+    sources[0].y = initialSources[0].y;
+    sources[1].x = initialSources[1].x;
+    sources[1].y = initialSources[1].y;
+  };
+
+  const getParams = () => params.getAll();
+
+  const restart = () => {
+    timeSeconds = 0;
+    sources[0].x = initialSources[0].x;
+    sources[0].y = initialSources[0].y;
+    sources[1].x = initialSources[1].x;
+    sources[1].y = initialSources[1].y;
+    sources[0].freq = params.get('freq1') * 3;
+    sources[1].freq = params.get('freq2') * 3;
+  };
+
+  const getAnnotations = (): Annotation[] => {
+    const w = typeof window !== 'undefined' ? window.innerWidth : 800;
+    const h = typeof window !== 'undefined' ? window.innerHeight : 600;
+    return [
+      {
+        id: 'wave1',
+        x: sources[0].x * w,
+        y: sources[0].y * h,
+        label: 'Wave 1',
+        color: '#60a5fa',
+        description: `Source 1 — frequency: ${params.get('freq1')} Hz`,
+      },
+      {
+        id: 'wave2',
+        x: sources[1].x * w,
+        y: sources[1].y * h,
+        label: 'Wave 2',
+        color: '#34d399',
+        description: `Source 2 — frequency: ${params.get('freq2')} Hz`,
+      },
+      {
+        id: 'resultant',
+        x: w * 0.5,
+        y: h * 0.2,
+        label: 'Interference',
+        color: '#fbbf24',
+        description: 'Bright = constructive, Dark = destructive',
+      },
+    ];
+  };
 
   const update = (deltaTime: number) => {
     timeSeconds += deltaTime;
@@ -16,6 +80,7 @@ export const wavesSimulation = () => {
   const draw = (ctx: CanvasRenderingContext2D, width: number, height: number, timeMs: number) => {
     const t = timeMs / 1000;
     const step = 2;
+    const amp = params.get('amplitude');
 
     const imageData = ctx.createImageData(width, height);
     const data = imageData.data;
@@ -27,12 +92,11 @@ export const wavesSimulation = () => {
         sources.forEach(s => {
           const dx = (x / width) - s.x;
           const dy = (y / height) - s.y;
-          const dist = Math.sqrt(dx * dx + dy * dy) * 28;
+          const dist = Math.sqrt(dx * dx + dy * dy) * (280 / (amp / 50));
           amplitude += Math.sin(dist - t * s.freq + s.phase);
         });
 
-        // Destructive = dark, constructive = bright glow
-        const norm = (amplitude + 2) / 4; // 0..1
+        const norm = (amplitude + 2) / 4;
         const r = Math.floor(norm * 20);
         const g = Math.floor(norm * 220);
         const b = Math.floor(norm * 255);
@@ -53,7 +117,6 @@ export const wavesSimulation = () => {
 
     ctx.putImageData(imageData, 0, 0);
 
-    // Source glows
     sources.forEach((s, i) => {
       const sx = s.x * width;
       const sy = s.y * height;
@@ -74,13 +137,11 @@ export const wavesSimulation = () => {
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Source label
       ctx.font = '11px Outfit';
       ctx.fillStyle = i === 0 ? '#93c5fd' : '#6ee7b7';
       ctx.fillText(`S${i + 1}`, sx + 12, sy - 8);
     });
 
-    // Info panel (dark semi-transparent)
     ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
     ctx.beginPath();
     (ctx as any).roundRect?.(14, 14, 270, 62, 10) ?? ctx.rect(14, 14, 270, 62);
@@ -91,8 +152,8 @@ export const wavesSimulation = () => {
     ctx.font = '11px Outfit';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
     ctx.fillText('Bright = Constructive  |  Dark = Destructive', 26, 52);
-    ctx.fillText(`f = ${sources[0].freq} Hz  |  Sources orbit each other`, 26, 68);
+    ctx.fillText(`f₁ = ${params.get('freq1')} Hz  |  f₂ = ${params.get('freq2')} Hz`, 26, 68);
   };
 
-  return { update, draw };
+  return { update, draw, setParams, getParams, getAnnotations, restart };
 };

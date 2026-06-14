@@ -1,3 +1,5 @@
+import type { Annotation } from './utils/annotations';
+
 export const brownianSimulation = () => {
   const cfg = {
     temperature: 1.0,   // 0.1 - 3.0 (scales molecule speed)
@@ -20,33 +22,25 @@ export const brownianSimulation = () => {
   let initialized = false;
 
   const setParams = (params: Record<string, number>) => {
-    if (params.temperature !== undefined) {
-      const scale = params.temperature / cfg.temperature;
-      cfg.temperature = params.temperature;
-      molecules.forEach(m => {
-        m.vx *= scale;
-        m.vy *= scale;
-      });
-    }
+    if (params.temperature !== undefined) cfg.temperature = params.temperature;
     if (params.pollenSize !== undefined) {
       cfg.pollenSize = params.pollenSize;
       pollen.radius = params.pollenSize;
     }
-    if (params.numMolecules !== undefined) {
-      const n = Math.round(params.numMolecules);
-      cfg.numMolecules = n;
-      while (molecules.length < n) {
-        molecules.push({
-          x: Math.random(), y: Math.random(),
-          vx: (Math.random() - 0.5) * 3 * cfg.temperature,
-          vy: (Math.random() - 0.5) * 3 * cfg.temperature,
-          r: Math.random() * 3 + 2,
-          hue: Math.round(Math.random() * 60 + 180),
-          alpha: Math.random() * 0.5 + 0.4,
-        });
-      }
-      if (molecules.length > n) molecules = molecules.slice(0, n);
-    }
+    if (params.numMolecules !== undefined) cfg.numMolecules = Math.round(params.numMolecules);
+    initialized = false;
+    pollen.x = 0;
+    pollen.y = 0;
+    pollen.trail = [];
+    molecules = Array.from({ length: cfg.numMolecules }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 3,
+      vy: (Math.random() - 0.5) * 3,
+      r: Math.random() * 3 + 2,
+      hue: Math.round(Math.random() * 60 + 180),
+      alpha: Math.random() * 0.5 + 0.4,
+    }));
   };
 
   const getParams = () => ({
@@ -177,5 +171,44 @@ export const brownianSimulation = () => {
     ctx.fillText('Yellow: Pollen  ·  Cyan: H₂O', 26, 78);
   };
 
-  return { update, draw, setParams, getParams };
+  const restart = () => {
+    initialized = false;
+    pollen.x = 0;
+    pollen.y = 0;
+    pollen.trail = [];
+    molecules = Array.from({ length: cfg.numMolecules }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 3,
+      vy: (Math.random() - 0.5) * 3,
+      r: Math.random() * 3 + 2,
+      hue: Math.round(Math.random() * 60 + 180),
+      alpha: Math.random() * 0.5 + 0.4,
+    }));
+  };
+
+  const getAnnotations = (): Annotation[] => {
+    const w = typeof window !== 'undefined' ? window.innerWidth : 800;
+    const h = typeof window !== 'undefined' ? window.innerHeight : 600;
+    return [
+      {
+        id: 'pollen',
+        x: pollen.x * w,
+        y: pollen.y * h,
+        color: '#fbbf24',
+        label: 'Pollen',
+        description: 'Large particle — its random displacement is visible under a microscope',
+      },
+      {
+        id: 'path',
+        x: (pollen.trail.length > 0 ? pollen.trail[Math.floor(pollen.trail.length / 2)].x : 0.5) * w,
+        y: (pollen.trail.length > 0 ? pollen.trail[Math.floor(pollen.trail.length / 2)].y : 0.5) * h,
+        color: '#f59e0b',
+        label: 'Trail',
+        description: 'Random walk path — mean squared displacement ⟨x²⟩ = 2Dt grows with time',
+      },
+    ];
+  };
+
+  return { update, draw, setParams, getParams, getAnnotations, restart };
 };

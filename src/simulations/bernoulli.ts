@@ -1,3 +1,5 @@
+import type { Annotation } from './utils/annotations';
+
 export const bernoulliSimulation = () => {
   const cfg = {
     neckRatio: 0.35, // 0.15 - 0.55 (how narrow the throat is, as fraction of wide radius)
@@ -22,6 +24,9 @@ export const bernoulliSimulation = () => {
   const setParams = (params: Record<string, number>) => {
     if (params.neckRatio !== undefined) cfg.neckRatio = params.neckRatio;
     if (params.flowSpeed !== undefined) cfg.flowSpeed = params.flowSpeed;
+    waveTime = 0;
+    particles.length = 0;
+    for (let i = 0; i < cfg.particleCount; i++) particles.push(initParticle(Math.random() * 800));
   };
 
   const getParams = () => ({ ...cfg });
@@ -226,5 +231,42 @@ export const bernoulliSimulation = () => {
     ctx.fillText(`ΔP ∝ ½ρ(v₂²-v₁²) = ${pDrop.toFixed(2)} units`, 26, 78);
   };
 
-  return { update, draw, setParams, getParams };
+  const restart = () => {
+    waveTime = 0;
+    particles.length = 0;
+    for (let i = 0; i < cfg.particleCount; i++) particles.push(initParticle(Math.random() * 800));
+  };
+
+  const getAnnotations = (): Annotation[] => {
+    const w = typeof window !== 'undefined' ? window.innerWidth : 800;
+    const cx = w / 2;
+    return [
+      {
+        id: 'inlet',
+        x: cx - 120,
+        y: 60,
+        color: '#60a5fa',
+        label: 'A₁ (Inlet)',
+        description: 'Wide section — slower flow, higher static pressure',
+      },
+      {
+        id: 'throat',
+        x: cx,
+        y: 80,
+        color: '#fbbf24',
+        label: 'A₂ (Throat)',
+        description: 'Narrow section — faster flow, lower pressure (Venturi effect)',
+      },
+      {
+        id: 'pressureGauge',
+        x: cx + 80,
+        y: 100,
+        color: '#f87171',
+        label: 'ΔP',
+        description: 'Pressure drop — proportional to velocity difference squared',
+      },
+    ];
+  };
+
+  return { update, draw, setParams, getParams, getAnnotations, restart };
 };

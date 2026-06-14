@@ -1,3 +1,5 @@
+import type { Annotation } from './utils/annotations';
+
 export const pendulumSimulation = () => {
   const p = {
     origin: { x: 0, y: 0 },
@@ -14,6 +16,8 @@ export const pendulumSimulation = () => {
     gravity: 9.8,   // m/s²
     dampingFactor: 0.9992,
     initialAngle: 45, // degrees
+    mass: 1,
+    ballRadius: 28,
   };
 
   // Stars background
@@ -43,6 +47,14 @@ export const pendulumSimulation = () => {
       p.angleV = 0;
       p.trailAngles = [];
     }
+    if (params.mass !== undefined) {
+      p.mass = params.mass;
+      p.ballRadius = 20 + params.mass * 8;
+    }
+    p.angle = (p.initialAngle * Math.PI) / 180;
+    p.angleV = 0;
+    p.angleA = 0;
+    p.trailAngles = [];
   };
 
   const getParams = () => ({
@@ -50,6 +62,7 @@ export const pendulumSimulation = () => {
     gravity: p.gravity,
     damping: p.dampingFactor,
     initialAngle: p.initialAngle,
+    mass: p.mass,
   });
 
   const update = (deltaTime: number) => {
@@ -147,16 +160,18 @@ export const pendulumSimulation = () => {
     ctx.fill();
 
     // Ball glow
-    const outerGlow = ctx.createRadialGradient(x, y, 0, x, y, 70);
+    const glowR = p.ballRadius * 2.5;
+    const outerGlow = ctx.createRadialGradient(x, y, 0, x, y, glowR);
     outerGlow.addColorStop(0, 'rgba(56, 189, 248, 0.18)');
     outerGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
     ctx.fillStyle = outerGlow;
     ctx.beginPath();
-    ctx.arc(x, y, 70, 0, Math.PI * 2);
+    ctx.arc(x, y, glowR, 0, Math.PI * 2);
     ctx.fill();
 
     // Ball body
-    const ballGrad = ctx.createRadialGradient(x - 8, y - 8, 2, x, y, 28);
+    const br = p.ballRadius;
+    const ballGrad = ctx.createRadialGradient(x - br * 0.3, y - br * 0.3, br * 0.07, x, y, br);
     ballGrad.addColorStop(0, '#bae6fd');
     ballGrad.addColorStop(0.4, '#38bdf8');
     ballGrad.addColorStop(1, '#0369a1');
@@ -164,12 +179,12 @@ export const pendulumSimulation = () => {
     ctx.shadowColor = '#38bdf8';
     ctx.fillStyle = ballGrad;
     ctx.beginPath();
-    ctx.arc(x, y, 28, 0, Math.PI * 2);
+    ctx.arc(x, y, br, 0, Math.PI * 2);
     ctx.fill();
     ctx.shadowBlur = 0;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
     ctx.beginPath();
-    ctx.arc(x - 9, y - 9, 9, 0, Math.PI * 2);
+    ctx.arc(x - br * 0.3, y - br * 0.3, br * 0.3, 0, Math.PI * 2);
     ctx.fill();
 
     // Velocity vector
@@ -225,5 +240,45 @@ export const pendulumSimulation = () => {
     ctx.fillText(`L = ${(p.r / 100).toFixed(2)} m  |  g = ${p.g.toFixed(1)} m/s²`, 26, 102);
   };
 
-  return { update, draw, setParams, getParams };
+  const restart = () => {
+    p.angle = (p.initialAngle * Math.PI) / 180;
+    p.angleV = 0;
+    p.angleA = 0;
+    p.trailAngles = [];
+  };
+
+  const getAnnotations = (): Annotation[] => {
+    const x = p.r * Math.sin(p.angle) + p.origin.x;
+    const y = p.r * Math.cos(p.angle) + p.origin.y;
+    const vx = p.angleV * p.r * Math.cos(p.angle);
+    const vy = -p.angleV * p.r * Math.sin(p.angle);
+    return [
+      {
+        id: 'angle',
+        x: p.origin.x + 55,
+        y: p.origin.y + 20,
+        label: `θ = ${(p.angle * 180 / Math.PI).toFixed(1)}°`,
+        color: '#38bdf8',
+        description: 'Angular displacement from vertical — determines restoring force',
+      },
+      {
+        id: 'velocity',
+        x: x + vx * 0.2 + 10,
+        y: y + vy * 0.2,
+        label: 'v',
+        color: '#34d399',
+        description: 'Tangential velocity — max at bottom, zero at peaks of swing',
+      },
+      {
+        id: 'rope',
+        x: (p.origin.x + x) / 2 - 15,
+        y: (p.origin.y + y) / 2,
+        label: `L = ${(p.r / 100).toFixed(2)}m`,
+        color: '#cbd5e1',
+        description: 'String length L — longer rope = slower period',
+      },
+    ];
+  };
+
+  return { update, draw, setParams, getParams, getAnnotations, restart };
 };

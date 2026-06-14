@@ -1,12 +1,73 @@
+import { ParamManager } from './utils/controls';
+import type { Annotation } from './utils/annotations';
+
 export const dopplerSimulation = () => {
+  const params = new ParamManager({
+    sourceSpeed: 100,
+    waveSpeed: 250,
+    frequency: 2,
+  });
+
   let time = 0;
+  let sourceSpeed = 100;
+  let waveSpeed = 250;
+  let frequency = 2;
+
+  const setParams = (p: Record<string, number>) => {
+    params.set(p);
+    sourceSpeed = params.get('sourceSpeed');
+    waveSpeed = params.get('waveSpeed');
+    frequency = params.get('frequency');
+    time = 0;
+  };
+
+  const getParams = () => params.getAll();
+
+  const restart = () => {
+    time = 0;
+    sourceSpeed = params.get('sourceSpeed');
+    waveSpeed = params.get('waveSpeed');
+    frequency = params.get('frequency');
+  };
+
+  const getAnnotations = (): Annotation[] => {
+    const w = typeof window !== 'undefined' ? window.innerWidth : 800;
+    const h = typeof window !== 'undefined' ? window.innerHeight : 600;
+    const sx = ((time * sourceSpeed) % (w + 100)) - 50;
+    const cy = h / 2;
+    return [
+      {
+        id: 'source',
+        x: sx,
+        y: cy - 20,
+        label: 'Source',
+        color: '#facc15',
+        description: `Moving at ${sourceSpeed} px/s — speed ratio: ${(sourceSpeed / Math.max(waveSpeed, 1)).toFixed(2)}`,
+      },
+      {
+        id: 'wavefronts',
+        x: Math.min(sx + 40, w - 30),
+        y: cy - 50,
+        label: 'Wavefronts',
+        color: '#60a5fa',
+        description: 'Bluer ahead (compressed = higher freq), redder behind (stretched = lower freq)',
+      },
+      {
+        id: 'direction',
+        x: sx + 50,
+        y: cy + 5,
+        label: '→ Motion',
+        color: '#facc15',
+        description: 'Direction of travel — waves compress ahead, stretch behind',
+      },
+    ];
+  };
 
   const update = (deltaTime: number) => {
     time += deltaTime;
   };
 
   const draw = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
-    // Background
     const bg = ctx.createLinearGradient(0, 0, 0, height);
     bg.addColorStop(0, '#050d1a');
     bg.addColorStop(1, '#0a0520');
@@ -14,30 +75,21 @@ export const dopplerSimulation = () => {
     ctx.fillRect(0, 0, width, height);
 
     const t = time;
-    const sourceSpeed = 120; // px/s
-    const soundSpeed = 240;  // px/s
     const cy = height / 2;
-
-    // Source position wraps
     const sx = ((t * sourceSpeed) % (width + 100)) - 50;
 
-    // Draw expanding wave rings
-    const spawnInterval = 0.22; // seconds between ring spawns
-    const maxAge = soundSpeed / 80;
+    const spawnInterval = 0.44 / frequency;
+    const maxAge = waveSpeed / 80;
 
     for (let i = 0; i < 30; i++) {
       const spawnT = t - i * spawnInterval;
       if (spawnT < 0) continue;
 
-      // Position of source at spawn time
       const spawnX = ((spawnT * sourceSpeed) % (width + 100)) - 50;
       const age = t - spawnT;
-      const r = age * soundSpeed * 0.4;
+      const r = age * waveSpeed * 0.4;
       const alpha = Math.max(0, 0.7 - age / maxAge);
 
-      // Color: ahead of source = compressed (blue/cool), behind = stretched (red/warm)
-      // Actually: rings AHEAD of source are compressed → higher freq → blue
-      // rings BEHIND are stretched → lower freq → red
       const isAhead = spawnX > sx - 5;
       const hueVal = isAhead ? 200 : 10;
 
@@ -51,14 +103,12 @@ export const dopplerSimulation = () => {
     }
     ctx.shadowBlur = 0;
 
-    // Doppler labels
     ctx.font = '11px Outfit';
     ctx.fillStyle = 'rgba(96, 165, 250, 0.7)';
     ctx.fillText('Compressed (higher freq)', sx < width * 0.5 ? sx + 20 : 40, cy - 80);
     ctx.fillStyle = 'rgba(248, 113, 113, 0.7)';
     ctx.fillText('Stretched (lower freq)', sx > 60 ? sx - 160 : width - 200, cy + 90);
 
-    // Source vehicle
     const srcGlow = ctx.createRadialGradient(sx, cy, 0, sx, cy, 30);
     srcGlow.addColorStop(0, 'rgba(250, 204, 21, 0.5)');
     srcGlow.addColorStop(1, 'rgba(250, 204, 21, 0)');
@@ -79,7 +129,6 @@ export const dopplerSimulation = () => {
     ctx.fill();
     ctx.shadowBlur = 0;
 
-    // Velocity arrow
     ctx.shadowBlur = 8; ctx.shadowColor = '#facc15';
     ctx.strokeStyle = 'rgba(250, 204, 21, 0.8)';
     ctx.lineWidth = 2;
@@ -96,10 +145,11 @@ export const dopplerSimulation = () => {
     ctx.fill();
     ctx.shadowBlur = 0;
 
-    // Info panel
+    const mach = sourceSpeed / Math.max(waveSpeed, 1);
+
     ctx.fillStyle = 'rgba(5, 13, 26, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 240, 66, 10) ?? ctx.rect(14, 14, 240, 66);
+    (ctx as any).roundRect?.(14, 14, 240, 82, 10) ?? ctx.rect(14, 14, 240, 82);
     ctx.fill();
     ctx.font = 'bold 12px Outfit';
     ctx.fillStyle = '#facc15';
@@ -107,8 +157,9 @@ export const dopplerSimulation = () => {
     ctx.font = '11px Outfit';
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText(`Source speed: ${sourceSpeed} px/s`, 26, 52);
-    ctx.fillText(`Sound speed: ${soundSpeed} px/s  (Mach ${(sourceSpeed / soundSpeed).toFixed(2)})`, 26, 68);
+    ctx.fillText(`Wave speed: ${waveSpeed} px/s`, 26, 68);
+    ctx.fillText(`Mach: ${mach.toFixed(2)}  ${mach > 1 ? '⚠ Supersonic!' : 'Subsonic'}`, 26, 84);
   };
 
-  return { update, draw };
+  return { update, draw, setParams, getParams, getAnnotations, restart };
 };

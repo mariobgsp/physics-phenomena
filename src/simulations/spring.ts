@@ -1,3 +1,5 @@
+import type { Annotation } from './utils/annotations';
+
 export const springSimulation = () => {
   const p = {
     anchorY: 60,
@@ -14,19 +16,16 @@ export const springSimulation = () => {
 
   const setParams = (params: Record<string, number>) => {
     if (params.springConstant !== undefined) p.k = params.springConstant;
-    if (params.mass !== undefined) {
-      p.mass = params.mass;
-      // Reset so the spring re-equilibrates
-      p.y = p.anchorY + p.restLength + (p.mass * 9.8 * 2);
-      p.vy = 0;
-    }
+    if (params.mass !== undefined) p.mass = params.mass;
     if (params.damping !== undefined) p.damping = params.damping;
     if (params.amplitude !== undefined) {
-      // Displace from equilibrium by amplitude
       const eq = p.anchorY + p.restLength;
       p.y = eq + params.amplitude;
-      p.vy = 0;
+    } else {
+      p.y = p.anchorY + p.restLength + (p.mass * 9.8 * 2);
     }
+    p.vy = 0;
+    trail.length = 0;
   };
 
   const getParams = () => ({
@@ -192,5 +191,43 @@ export const springSimulation = () => {
     ctx.fillText(`KE: ${(kineticE / 1000).toFixed(4)}  PE: ${(potentialE / 1000).toFixed(4)} J`, 26, 100);
   };
 
-  return { update, draw, setParams, getParams };
+  const restart = () => {
+    p.y = p.anchorY + p.restLength + (p.mass * 9.8 * 2);
+    p.vy = 0;
+    trail.length = 0;
+  };
+
+  const getAnnotations = (): Annotation[] => {
+    const cx = typeof window !== 'undefined' ? window.innerWidth / 2 : 400;
+    const cylY = p.y;
+    const displacement2 = p.y - p.anchorY - p.restLength;
+    return [
+      {
+        id: 'mass',
+        x: cx,
+        y: cylY + 30,
+        color: '#a78bfa',
+        label: `m = ${p.mass} kg`,
+        description: 'Mass — heavier masses oscillate more slowly',
+      },
+      {
+        id: 'spring',
+        x: cx + 60,
+        y: (p.anchorY + cylY) / 2,
+        color: '#c084fc',
+        label: `k = ${p.k}`,
+        description: 'Spring constant — stiffer springs oscillate faster',
+      },
+      {
+        id: 'equilibrium',
+        x: cx - 50,
+        y: p.anchorY + p.restLength,
+        color: '#94a3b8',
+        label: 'Equilibrium',
+        description: 'Rest position — net force is zero at this point',
+      },
+    ];
+  };
+
+  return { update, draw, setParams, getParams, getAnnotations, restart };
 };

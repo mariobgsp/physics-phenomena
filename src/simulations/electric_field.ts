@@ -1,3 +1,5 @@
+import type { Annotation } from './utils/annotations';
+
 export const electricFieldSimulation = () => {
   let time = 0;
 
@@ -13,6 +15,7 @@ export const electricFieldSimulation = () => {
     if (params.charge2 !== undefined) cfg.charge2 = params.charge2 > 0 ? 1 : -1;
     if (params.separation !== undefined) cfg.separation = Math.max(0.05, Math.min(0.35, params.separation));
     if (params.orbitSpeed !== undefined) cfg.orbitSpeed = params.orbitSpeed;
+    time = 0;
   };
 
   const getParams = () => ({ ...cfg });
@@ -174,5 +177,48 @@ export const electricFieldSimulation = () => {
     ctx.fillText(`q₁=${cfg.charge1 > 0 ? '+' : '-'}  q₂=${cfg.charge2 > 0 ? '+' : '-'}  sep=${(cfg.separation * 100).toFixed(0)}%`, 26, 80);
   };
 
-  return { update, draw, setParams, getParams };
+  const restart = () => {
+    time = 0;
+  };
+
+  const getAnnotations = (): Annotation[] => {
+    const w = typeof window !== 'undefined' ? window.innerWidth : 800;
+    const h = typeof window !== 'undefined' ? window.innerHeight : 600;
+    const centerX = w / 2;
+    const centerY = h / 2;
+    const sep = Math.min(w, h) * cfg.separation;
+    const angle = time * cfg.orbitSpeed;
+    const c1x = centerX + Math.cos(angle) * sep;
+    const c1y = centerY + Math.sin(angle) * sep;
+    const c2x = centerX + Math.cos(angle + Math.PI) * sep;
+    const c2y = centerY + Math.sin(angle + Math.PI) * sep;
+    return [
+      {
+        id: 'charge1',
+        x: c1x,
+        y: c1y - 15,
+        color: '#f87171',
+        label: `q₁ ${cfg.charge1 > 0 ? '+ (Positive)' : '− (Negative)'}`,
+        description: 'Point charge — field lines radiate from positive, converge to negative',
+      },
+      {
+        id: 'charge2',
+        x: c2x,
+        y: c2y - 15,
+        color: '#34d399',
+        label: `q₂ ${cfg.charge2 > 0 ? '+ (Positive)' : '− (Negative)'}`,
+        description: 'Opposite charges attract (lines flow +→−), like charges repel',
+      },
+      {
+        id: 'fieldLines',
+        x: centerX,
+        y: centerY + Math.min(w, h) * 0.2,
+        color: '#94a3b8',
+        label: 'E-Field Lines',
+        description: 'Direction a positive test charge would move — denser = stronger field',
+      },
+    ];
+  };
+
+  return { update, draw, setParams, getParams, getAnnotations, restart };
 };
