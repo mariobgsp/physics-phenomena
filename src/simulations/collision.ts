@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const collisionSimulation = () => {
   const balls = [
     { x: 100, y: 200, vx: 200, vy: 0, radius: 25, mass: 2, hue: 10 },
@@ -120,7 +121,7 @@ export const collisionSimulation = () => {
 
       // Mass label
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.font = `bold ${Math.max(10, b.radius / 3)}px Outfit`;
+      ctx.font = `bold ${Math.max(10, b.radius / 3)}px 'Space Grotesk Variable'`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(`${b.mass}`, b.x, b.y);
@@ -132,12 +133,12 @@ export const collisionSimulation = () => {
     const ke = balls.reduce((sum, b) => sum + 0.5 * b.mass * (b.vx * b.vx + b.vy * b.vy), 0);
     ctx.fillStyle = 'rgba(7, 7, 18, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 230, 56, 10) ?? ctx.rect(14, 14, 230, 56);
+    fillRoundRect(ctx, 14, 14, 230, 56, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#94a3b8';
     ctx.fillText('Elastic Collisions', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText(`Total KE: ${(ke / 10000).toFixed(2)} (conserved)`, 26, 52);
     ctx.fillText('Numbers = mass (kg)', 26, 68);

@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const gravitySimulation = () => {
   const p = {
     y: 50,
@@ -8,7 +9,7 @@ export const gravitySimulation = () => {
     ballColor: '#f87171',
   };
 
-  let stars = Array.from({ length: 50 }, () => ({
+  const stars = Array.from({ length: 50 }, () => ({
     x: Math.random(),
     y: Math.random(),
     size: Math.random() * 1.8 + 0.2,
@@ -99,13 +100,13 @@ export const gravitySimulation = () => {
     // Info Panel
     ctx.fillStyle = 'rgba(2, 6, 23, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 200, 70, 10) ?? ctx.rect(14, 14, 200, 70);
+    fillRoundRect(ctx, 14, 14, 200, 70, 10);
     ctx.fill();
 
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#fca5a5';
     ctx.fillText('Gravity (Earth)', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText(`g = 9.8 m/s²`, 26, 52);
     ctx.fillText(`v = ${(Math.abs(p.vy) / 10).toFixed(1)} m/s`, 26, 68);

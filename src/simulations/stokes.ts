@@ -1,8 +1,8 @@
+import { fillRoundRect } from './canvas-utils';
 export const stokesSimulation = () => {
   const particles: { y: number; vy: number; radius: number; color: string; terminal: number }[] = [];
-  const viscosity = 0.05;
 
-  const spawn = (width: number) => {
+  const spawn = (_width: number) => {
     const r = 10 + Math.random() * 20;
     // v_terminal = (2/9) * r^2 * g * (rho_s - rho_f) / mu
     const vt = (r * r) * 0.4; 
@@ -19,8 +19,6 @@ export const stokesSimulation = () => {
     if (Math.random() < 0.05) spawn(width);
 
     particles.forEach((p, i) => {
-      // Force balance: Gravity - Drag = m*a
-      const drag = p.vy * viscosity * p.radius * 0.5;
       const acc = (p.terminal - p.vy) * 2.0;
       p.vy += acc * deltaTime;
       p.y += p.vy * deltaTime;
@@ -67,12 +65,12 @@ export const stokesSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(2, 15, 15, 0.85)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 64, 10) ?? ctx.rect(14, 14, 210, 64);
+    fillRoundRect(ctx, 14, 14, 210, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#2dd4bf';
     ctx.fillText('Stokes\' Law', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText('F_drag = 6πμRv', 26, 52);
     ctx.fillText('Terminal velocity achieved', 26, 68);

@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const springSimulation = () => {
   const p = {
     anchorY: 60,
@@ -98,8 +99,7 @@ export const springSimulation = () => {
       const trailWidth = 46 + (i / trail.length) * 4;
       ctx.fillStyle = `rgba(167, 139, 250, ${t.alpha * 0.3})`;
       ctx.beginPath();
-      (ctx as any).roundRect?.(cx - trailWidth / 2, t.y, trailWidth, 50, 8) ??
-        ctx.rect(cx - trailWidth / 2, t.y, trailWidth, 50);
+      fillRoundRect(ctx, cx - trailWidth / 2, t.y, trailWidth, 50, 8);
       ctx.fill();
     });
 
@@ -119,20 +119,20 @@ export const springSimulation = () => {
     ctx.shadowColor = '#a78bfa';
     ctx.fillStyle = massGrad;
     ctx.beginPath();
-    (ctx as any).roundRect?.(cx - 25, p.y, 50, 50, 10) ?? ctx.rect(cx - 25, p.y, 50, 50);
+    fillRoundRect(ctx, cx - 25, p.y, 50, 50, 10);
     ctx.fill();
     ctx.shadowBlur = 0;
 
     // Mass label
     ctx.fillStyle = 'rgba(255,255,255,0.6)';
-    ctx.font = 'bold 11px Outfit';
+    ctx.font = "bold 11px Space Grotesk Variable";
     ctx.textAlign = 'center';
     ctx.fillText(`${p.mass}kg`, cx, p.y + 30);
     ctx.textAlign = 'left';
 
     ctx.fillStyle = 'rgba(255,255,255,0.2)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(cx - 18, p.y + 5, 20, 8, 4) ?? ctx.rect(cx - 18, p.y + 5, 20, 8);
+    fillRoundRect(ctx, cx - 18, p.y + 5, 20, 8, 4);
     ctx.fill();
 
     // Equilibrium marker
@@ -146,7 +146,7 @@ export const springSimulation = () => {
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = 'rgba(100, 116, 139, 0.6)';
-    ctx.font = '10px Outfit';
+    ctx.font = "10px Space Grotesk Variable";
     ctx.fillText('eq', cx + 75, eqY + 4);
 
     // Displacement arrow
@@ -164,7 +164,7 @@ export const springSimulation = () => {
       ctx.stroke();
       ctx.shadowBlur = 0;
       ctx.fillStyle = arrowColor;
-      ctx.font = '10px Outfit';
+      ctx.font = "10px Space Grotesk Variable";
       ctx.fillText(`x=${(displacement / 100).toFixed(2)}m`, arrowX + 4, (eqY + p.y + 25) / 2);
     }
 
@@ -179,12 +179,12 @@ export const springSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(15, 10, 30, 0.75)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 220, 100, 10) ?? ctx.rect(14, 14, 220, 100);
+    fillRoundRect(ctx, 14, 14, 220, 100, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#a78bfa';
     ctx.fillText('Spring-Mass (SHM)', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText(`F = -kx = -${p.k}·${(displacement2 / 100).toFixed(2)}`, 26, 52);
     ctx.fillText(`ω = √(k/m) = ${omega.toFixed(2)} rad/s`, 26, 68);

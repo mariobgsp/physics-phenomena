@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const capillarySimulation = () => {
   let time = 0;
 
@@ -102,14 +103,14 @@ export const capillarySimulation = () => {
       }
 
       // Height label
-      ctx.font = 'bold 11px Outfit';
+      ctx.font = "bold 11px Space Grotesk Variable";
       ctx.textAlign = 'center';
       ctx.fillStyle = '#7dd3fc';
       ctx.fillText(`h=${currentH.toFixed(0)}`, tx, waterTop - 8);
 
       // Tube radius label
       ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
-      ctx.font = '11px Outfit';
+      ctx.font = "11px Space Grotesk Variable";
       ctx.fillText(tube.label, tx, reservoirY + 20);
 
       // Dashed rise indicator
@@ -128,12 +129,12 @@ export const capillarySimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(5, 8, 20, 0.85)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 250, 64, 10) ?? ctx.rect(14, 14, 250, 64);
+    fillRoundRect(ctx, 14, 14, 250, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#38bdf8';
     ctx.fillText('Capillary Action', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText('h = 2γcosθ / (ρgr)', 26, 52);
     ctx.fillText('Narrower tube → higher rise', 26, 68);

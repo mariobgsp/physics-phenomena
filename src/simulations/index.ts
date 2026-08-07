@@ -35,7 +35,14 @@ import { massDamperSimulation } from './mass_damper';
 import { prismSimulation } from './prism';
 import { lensSimulation } from './lens';
 
-export const simulationRegistry: Record<string, () => any> = {
+export interface Simulation {
+  update?: (dt: number, width: number, height: number) => void;
+  draw: (ctx: CanvasRenderingContext2D, width: number, height: number, time: number) => void;
+  setParams?: (params: Record<string, number>) => void;
+  getParams?: () => Record<string, number>;
+}
+
+export const simulationRegistry: Record<string, () => Simulation> = {
   gravity: gravitySimulation,
   pendulum: pendulumSimulation,
   waves: wavesSimulation,

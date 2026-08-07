@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const pascalSimulation = () => {
   let force1 = 0;
   let time = 0;
@@ -69,7 +70,7 @@ export const pascalSimulation = () => {
     p1g.addColorStop(1, '#475569');
     ctx.fillStyle = p1g;
     ctx.beginPath();
-    (ctx as any).roundRect?.(p1x + 3, baseY - 128 + d1, p1w - 5, 18, 4) ?? ctx.fillRect(p1x + 3, baseY - 128 + d1, p1w - 5, 18);
+    fillRoundRect(ctx, p1x + 3, baseY - 128 + d1, p1w - 5, 18, 4);
     ctx.fill();
 
     // Piston 2
@@ -78,7 +79,7 @@ export const pascalSimulation = () => {
     p2g.addColorStop(1, '#475569');
     ctx.fillStyle = p2g;
     ctx.beginPath();
-    (ctx as any).roundRect?.(p2x + 3, baseY - 128 - d2, p2w - 5, 18, 4) ?? ctx.fillRect(p2x + 3, baseY - 128 - d2, p2w - 5, 18);
+    fillRoundRect(ctx, p2x + 3, baseY - 128 - d2, p2w - 5, 18, 4);
     ctx.fill();
 
     // Weight 1 (red)
@@ -88,7 +89,7 @@ export const pascalSimulation = () => {
     w1g.addColorStop(1, '#7f1d1d');
     ctx.fillStyle = w1g;
     ctx.beginPath();
-    (ctx as any).roundRect?.(p1x + p1w / 2 - 14, baseY - 148 + d1, 28, 22, 4) ?? ctx.fillRect(p1x + p1w / 2 - 14, baseY - 148 + d1, 28, 22);
+    fillRoundRect(ctx, p1x + p1w / 2 - 14, baseY - 148 + d1, 28, 22, 4);
     ctx.fill();
     ctx.shadowBlur = 0;
 
@@ -100,12 +101,12 @@ export const pascalSimulation = () => {
     ctx.fillStyle = w2g;
     const w2HalfW = Math.min(p2w / 2 - 6, 60);
     ctx.beginPath();
-    (ctx as any).roundRect?.(p2x + p2w / 2 - w2HalfW, baseY - 158 - d2, w2HalfW * 2, 30, 6) ?? ctx.fillRect(p2x + p2w / 2 - w2HalfW, baseY - 158 - d2, w2HalfW * 2, 30);
+    fillRoundRect(ctx, p2x + p2w / 2 - w2HalfW, baseY - 158 - d2, w2HalfW * 2, 30, 6);
     ctx.fill();
     ctx.shadowBlur = 0;
 
     // P1 = P2 label
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.textAlign = 'center';
     ctx.fillStyle = '#60a5fa';
     ctx.fillText('P₁ = P₂', cx - 55, baseY + pipeH / 2 + 5);
@@ -122,7 +123,7 @@ export const pascalSimulation = () => {
     }
 
     // Force labels
-    ctx.font = '12px Outfit';
+    ctx.font = "12px Space Grotesk Variable";
     ctx.textAlign = 'center';
     ctx.fillStyle = '#fca5a5';
     ctx.fillText(`F₁ = ${force1.toFixed(1)}`, p1x + p1w / 2, baseY - 158 + d1);
@@ -130,7 +131,7 @@ export const pascalSimulation = () => {
     ctx.fillText(`F₂ = ${F2.toFixed(1)}`, p2x + p2w / 2, baseY - 172 - d2);
 
     ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
-    ctx.font = '10px Outfit';
+    ctx.font = "10px Space Grotesk Variable";
     ctx.fillText(`A₁`, p1x + p1w / 2, baseY + pipeH + 16);
     ctx.fillText(`A₂ = ${ratio.toFixed(1)}×A₁`, p2x + p2w / 2, baseY + pipeH + 16);
     ctx.textAlign = 'left';
@@ -138,12 +139,12 @@ export const pascalSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(5, 8, 14, 0.85)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 280, 80, 10) ?? ctx.rect(14, 14, 280, 80);
+    fillRoundRect(ctx, 14, 14, 280, 80, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#60a5fa';
     ctx.fillText("Pascal's Principle", 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText(`F₁/A₁ = F₂/A₂`, 26, 50);
     ctx.fillText(`F₂ = F₁ × (A₂/A₁) = F₁ × ${ratio.toFixed(1)}`, 26, 64);

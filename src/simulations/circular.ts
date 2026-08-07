@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const circularSimulation = () => {
   const p = {
     angle: 0,
@@ -67,12 +68,12 @@ export const circularSimulation = () => {
     // Info
     ctx.fillStyle = 'rgba(2, 6, 23, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 75, 10) ?? ctx.rect(14, 14, 210, 75);
+    fillRoundRect(ctx, 14, 14, 210, 75, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#facc15';
     ctx.fillText('Uniform Circular Motion', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = '#ef4444'; ctx.fillText('■ Centripetal Force (a_c)', 26, 52);
     ctx.fillStyle = '#22c55e'; ctx.fillText('■ Tangential Velocity (v)', 26, 68);
   };

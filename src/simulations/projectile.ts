@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const projectileSimulation = () => {
   const particles: { x: number; y: number; vx: number; vy: number; trail: { x: number; y: number }[] }[] = [];
   const g = 980;
@@ -84,12 +85,12 @@ export const projectileSimulation = () => {
     // Info
     ctx.fillStyle = 'rgba(7, 13, 24, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 180, 56, 10) ?? ctx.rect(14, 14, 180, 56);
+    fillRoundRect(ctx, 14, 14, 180, 56, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#38bdf8';
     ctx.fillText('Projectile Paths', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText('v₀ = 600-800 px/s, θ = 45-75°', 26, 52);
   };

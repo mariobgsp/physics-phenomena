@@ -1,6 +1,5 @@
+import { fillRoundRect } from './canvas-utils';
 export const opticsSimulation = () => {
-  let mouseX = 300;
-  let mouseY = 200;
 
   const update = (_deltaTime: number, width: number, height: number) => {
     void width; void height;
@@ -31,7 +30,7 @@ export const opticsSimulation = () => {
     ctx.setLineDash([]);
 
     // Medium Labels
-    ctx.font = 'bold 13px Outfit';
+    ctx.font = "bold 13px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.6)';
     ctx.fillText('Medium 1 (Air)', 30, 40);
     ctx.fillText('Medium 2 (Glass)', midX + 30, 40);
@@ -96,12 +95,12 @@ export const opticsSimulation = () => {
     // Info Panel
     ctx.fillStyle = 'rgba(2, 6, 23, 0.85)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 85, 10) ?? ctx.rect(14, 14, 210, 85);
+    fillRoundRect(ctx, 14, 14, 210, 85, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#38bdf8';
     ctx.fillText('Snell\'s Law', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText(`θ₁ (incident) = ${(theta1 * 180 / Math.PI).toFixed(1)}°`, 26, 52);
     ctx.fillText(`θ₂ (refracted) = ${(theta2 * 180 / Math.PI).toFixed(1)}°`, 26, 68);

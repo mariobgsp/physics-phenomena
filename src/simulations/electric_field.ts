@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const electricFieldSimulation = () => {
   let time = 0;
 
@@ -145,7 +146,7 @@ export const electricFieldSimulation = () => {
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      ctx.font = 'bold 16px Outfit';
+      ctx.font = "bold 16px Space Grotesk Variable";
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#fff';
@@ -156,16 +157,15 @@ export const electricFieldSimulation = () => {
 
     const forceLabel = fSign > 0 ? 'Repulsion' : 'Attraction';
     const distPx = fdist;
-    const kConst = 8.99e9;
 
     ctx.fillStyle = 'rgba(5, 5, 15, 0.82)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 260, 80, 10) ?? ctx.rect(14, 14, 260, 80);
+    fillRoundRect(ctx, 14, 14, 260, 80, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#94a3b8';
     ctx.fillText('Electric Field', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
     ctx.fillText(`E = kq/r²  |  r = ${distPx.toFixed(0)} px`, 26, 50);
     ctx.fillStyle = fSign > 0 ? '#f87171' : '#34d399';

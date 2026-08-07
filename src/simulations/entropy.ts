@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const entropySimulation = () => {
   const particles: { x: number; y: number; vx: number; vy: number; type: 'A' | 'B' }[] = [];
   const numPerSide = 50;
@@ -53,12 +54,12 @@ export const entropySimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(7, 13, 24, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 64, 10) ?? ctx.rect(14, 14, 210, 64);
+    fillRoundRect(ctx, 14, 14, 210, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#f87171';
     ctx.fillText('Entropy & Mixing', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText(`System Mixing: ${mixing.toFixed(1)}%`, 26, 52);
     ctx.fillText('dS ≥ 0 (Second Law)', 26, 68);

@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const brownianSimulation = () => {
   const cfg = {
     temperature: 1.0,   // 0.1 - 3.0 (scales molecule speed)
@@ -129,7 +130,7 @@ export const brownianSimulation = () => {
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(251, 191, 36, 0.5)';
-      ctx.font = '10px Outfit';
+      ctx.font = "10px Space Grotesk Variable";
       ctx.fillText(`Δr=${dist.toFixed(0)}px`, pollen.x + pollen.radius + 4, pollen.y - pollen.radius - 4);
     }
 
@@ -160,17 +161,16 @@ export const brownianSimulation = () => {
     ctx.fill();
 
     // D ≈ temperature proxy (⟨x²⟩ = 2Dt)
-    const D = cfg.temperature * 0.5;
     const t_steps = pollen.trail.length;
 
     ctx.fillStyle = 'rgba(1, 10, 20, 0.78)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 250, 80, 10) ?? ctx.rect(14, 14, 250, 80);
+    fillRoundRect(ctx, 14, 14, 250, 80, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#fbbf24';
     ctx.fillText('Brownian Motion', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText(`⟨x²⟩ = 2Dt  |  D ∝ T = ${cfg.temperature.toFixed(1)}`, 26, 50);
     ctx.fillText(`Molecules: ${molecules.length}  |  Steps: ${t_steps}`, 26, 64);

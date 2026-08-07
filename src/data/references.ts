@@ -3,11 +3,11 @@ import type { Reference } from './phenomena';
 export const phenomenaReferences: Record<string, Reference[]> = {
   gravity: [
     { title: 'Equations for a falling body', source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Equations_for_a_falling_body' },
-    { title: 'Gravity – Newtonian gravity', source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Gravity#Newtonian_gravity' },
+    { title: 'Gravity - Newtonian gravity', source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Gravity#Newtonian_gravity' },
     { title: 'Galileo and Free Fall', source: 'Physics Classroom', url: 'https://www.physicsclassroom.com/class/1DKin/Lesson-5/Introduction' },
   ],
   pendulum: [
-    { title: 'Pendulum – Period of oscillation', source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Pendulum#Period_of_oscillation' },
+    { title: 'Pendulum - Period of oscillation', source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Pendulum#Period_of_oscillation' },
     { title: 'Simple Pendulum derivation', source: 'HyperPhysics', url: 'http://hyperphysics.phy-astr.gsu.edu/hbase/pend.html' },
   ],
   projectile: [
@@ -35,7 +35,7 @@ export const phenomenaReferences: Record<string, Reference[]> = {
     { title: 'Refraction', source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Refraction' },
   ],
   magnetism: [
-    { title: "Biot–Savart law", source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Biot%E2%80%93Savart_law' },
+    { title: "Biot-Savart law", source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Biot%E2%80%93Savart_law' },
     { title: 'Magnetic field of a straight wire', source: 'HyperPhysics', url: 'http://hyperphysics.phy-astr.gsu.edu/hbase/magnetic/magwir.html' },
   ],
   electric_field: [
@@ -94,7 +94,7 @@ export const phenomenaReferences: Record<string, Reference[]> = {
     { title: 'Second law of thermodynamics', source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Second_law_of_thermodynamics' },
   ],
   maxwell_boltzmann: [
-    { title: 'Maxwell–Boltzmann distribution', source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Maxwell%E2%80%93Boltzmann_distribution' },
+    { title: 'Maxwell-Boltzmann distribution', source: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Maxwell%E2%80%93Boltzmann_distribution' },
     { title: 'Kinetic theory speed distributions', source: 'HyperPhysics', url: 'http://hyperphysics.phy-astr.gsu.edu/hbase/kinetic/maxspe.html' },
   ],
   convection: [

@@ -1,7 +1,7 @@
+import { fillRoundRect } from './canvas-utils';
 export const maxwellBoltzmannSimulation = () => {
   const particles: { x: number; y: number; vx: number; vy: number }[] = [];
   const numParticles = 100;
-  const temp = 200;
 
   const update = (deltaTime: number, width: number, height: number) => {
     if (particles.length === 0) {
@@ -60,19 +60,19 @@ export const maxwellBoltzmannSimulation = () => {
     });
 
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '10px Outfit';
+    ctx.font = "10px Space Grotesk Variable";
     ctx.fillText('Speed (v) →', width - 100, chartY + 15);
     ctx.fillText('Frequency (f) ↑', 10, chartY - chartH);
 
     // Info panel
     ctx.fillStyle = 'rgba(7, 13, 24, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 230, 64, 10) ?? ctx.rect(14, 14, 230, 64);
+    fillRoundRect(ctx, 14, 14, 230, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#38bdf8';
     ctx.fillText('Maxwell-Boltzmann Distribution', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText('Statistical distribution of molecular speeds', 26, 52);
     ctx.fillText('f(v) ∝ v² exp(-mv²/2kT)', 26, 68);
