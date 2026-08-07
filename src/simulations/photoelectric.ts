@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const photoelectricSimulation = () => {
   const photons: { x: number; y: number; wavelength: number; trail: { x: number; y: number }[] }[] = [];
   const electrons: { x: number; y: number; vx: number; vy: number; alpha: number; trail: { x: number; y: number }[] }[] = [];
@@ -183,7 +184,7 @@ export const photoelectricSimulation = () => {
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      ctx.font = '10px Outfit';
+      ctx.font = "10px Space Grotesk Variable";
       ctx.textAlign = 'center';
       ctx.fillStyle = `rgba(186, 230, 253, ${e.alpha})`;
       ctx.fillText('e⁻', e.x, e.y - 10);
@@ -193,12 +194,12 @@ export const photoelectricSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(4, 6, 14, 0.85)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 268, 80, 10) ?? ctx.rect(14, 14, 268, 80);
+    fillRoundRect(ctx, 14, 14, 268, 80, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#94a3b8';
     ctx.fillText('Photoelectric Effect', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText('Only UV/violet photons eject electrons', 26, 52);
     ctx.fillText(`Photons active: ${photons.length}  Electrons: ${electrons.length}`, 26, 68);
@@ -210,7 +211,7 @@ export const photoelectricSimulation = () => {
       ctx.fillRect(26 + x, 76, 1, 8);
     }
     ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
-    ctx.font = '9px Outfit';
+    ctx.font = "9px Space Grotesk Variable";
     ctx.fillText('UV', 24, 92);
     ctx.fillText('Red', 206, 92);
   };

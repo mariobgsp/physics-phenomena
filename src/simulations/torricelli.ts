@@ -1,8 +1,8 @@
+import { fillRoundRect } from './canvas-utils';
 export const torricelliSimulation = () => {
   const maxLevel = 320;
   let waterLevel = maxLevel;
   const TANK_W = 160;
-  const TANK_H = 340;
   const TANK_X = 100;
   const TANK_BOTTOM = 400;
 
@@ -157,7 +157,7 @@ export const torricelliSimulation = () => {
       if (depth < 0) return;
       const v = Math.sqrt(2 * 600 * depth) * 0.55;
       const labelX = TANK_X + TANK_W + 14;
-      ctx.font = '11px Outfit';
+      ctx.font = "11px Space Grotesk Variable";
       ctx.fillStyle = 'rgba(125, 211, 252, 0.8)';
       ctx.fillText(`h${i + 1}=${depth.toFixed(0)}  v=${(v / 50).toFixed(1)} m/s`, labelX, h.y + 4);
     });
@@ -165,7 +165,7 @@ export const torricelliSimulation = () => {
     // Refill indicator
     if (refilling) {
       ctx.fillStyle = '#34d399';
-      ctx.font = 'bold 11px Outfit';
+      ctx.font = "bold 11px Space Grotesk Variable";
       ctx.textAlign = 'center';
       ctx.fillText('↑ Refilling…', TANK_X + TANK_W / 2, waterTop - 10);
       ctx.textAlign = 'left';
@@ -174,14 +174,14 @@ export const torricelliSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(5, 8, 14, 0.85)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(width - 260, 14, 246, 64, 10) ?? ctx.rect(width - 260, 14, 246, 64);
+    fillRoundRect(ctx, width - 260, 14, 246, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#38bdf8';
     ctx.fillText("Torricelli's Theorem", width - 248, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
-    ctx.fillText('v = √(2gh)  —  Deeper hole → faster jet', width - 248, 52);
+    ctx.fillText('v = √(2gh), deeper hole → faster jet', width - 248, 52);
     ctx.fillText(`Water level: ${waterLevel.toFixed(0)} / ${maxLevel}`, width - 248, 68);
   };
 

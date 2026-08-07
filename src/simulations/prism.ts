@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const prismSimulation = () => {
   let mouseAngle = 0;
 
@@ -80,7 +81,7 @@ export const prismSimulation = () => {
       // Spectral Labels
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = c.color;
-      ctx.font = '10px Outfit';
+      ctx.font = "10px Space Grotesk Variable";
       ctx.fillText(c.label, width - 50, endY - 5);
     });
     ctx.globalAlpha = 1;
@@ -88,12 +89,12 @@ export const prismSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(3, 3, 8, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 64, 10) ?? ctx.rect(14, 14, 210, 64);
+    fillRoundRect(ctx, 14, 14, 210, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#f8fafc';
     ctx.fillText('Prismatic Dispersion', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText('Refractive index depends on λ', 26, 52);
     ctx.fillText('Snell\'s Law x 7 colors', 26, 68);

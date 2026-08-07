@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const lensSimulation = () => {
   let time = 0;
   const focalLength = 150;
@@ -31,7 +32,7 @@ export const lensSimulation = () => {
     [f1x, f2x].forEach(fx => {
       ctx.fillStyle = '#38bdf8';
       ctx.beginPath(); ctx.arc(fx, cy, 3, 0, Math.PI * 2); ctx.fill();
-      ctx.font = '10px Outfit';
+      ctx.font = "10px Space Grotesk Variable";
       ctx.fillText('F', fx - 4, cy + 18);
     });
 
@@ -107,12 +108,12 @@ export const lensSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(3, 3, 8, 0.85)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 250, 62, 10) ?? ctx.rect(14, 14, 250, 62);
+    fillRoundRect(ctx, 14, 14, 250, 62, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#38bdf8';
     ctx.fillText('Convex Lens & Focal Point', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText(`Focal length: f = ${focalLength} px`, 26, 52);
     ctx.fillText('Parallel rays converge at F', 26, 68);

@@ -45,7 +45,7 @@ const _raw: Phenomenon[] = [
   {
     id: "pendulum",
     title: "Pendulum Motion",
-    description: "A pendulum is a weight suspended from a pivot so that it can swing freely. The period depends on the string length and gravitational acceleration — not the mass.",
+    description: "A pendulum is a weight suspended from a pivot so that it can swing freely. The period depends on the string length and gravitational acceleration, not the mass.",
     category: "Classical Mechanics",
     equation: "T = 2\\pi \\sqrt{\\frac{L}{g}}",
     equationVars: [
@@ -236,7 +236,7 @@ const _raw: Phenomenon[] = [
   {
     id: "bernoulli",
     title: "Bernoulli's Principle",
-    description: "An increase in fluid speed occurs with a decrease in static pressure. Narrow the pipe throat to see velocity increase and pressure drop — drag the neck ratio slider to observe the effect.",
+    description: "An increase in fluid speed occurs with a decrease in static pressure. Narrow the pipe throat to see velocity increase and pressure drop. Drag the neck ratio slider to observe the effect.",
     category: "Fluid Dynamics",
     equation: "P + \\frac{1}{2}\\rho v^2 + \\rho g h = \\text{constant}",
     equationVars: [
@@ -263,8 +263,8 @@ const _raw: Phenomenon[] = [
       { symbol: "v×B", description: "Velocity cross magnetic field" },
     ],
     controls: [
-      { key: "omega", label: "Cyclotron Freq (ω)", min: 0.5, max: 8, step: 0.25, unit: "rad/s", default: 3, hint: "r = v/ω — larger ω → tighter circle" },
-      { key: "v0", label: "Particle Speed (v₀)", min: 50, max: 300, step: 10, unit: "px/s", default: 150, hint: "r = v/ω — faster → wider orbit" },
+      { key: "omega", label: "Cyclotron Freq (ω)", min: 0.5, max: 8, step: 0.25, unit: "rad/s", default: 3, hint: "r = v/ω, larger ω → tighter circle" },
+      { key: "v0", label: "Particle Speed (v₀)", min: 50, max: 300, step: 10, unit: "px/s", default: 150, hint: "r = v/ω, faster → wider orbit" },
     ],
   },
   {
@@ -356,7 +356,7 @@ const _raw: Phenomenon[] = [
       { symbol: "A₂", description: "Area of large piston" },
     ],
     controls: [
-      { key: "areaRatio", label: "Area Ratio (A₂/A₁)", min: 1.5, max: 6, step: 0.5, unit: "×", default: 3, hint: "F₂ = F₁ × ratio — mechanical advantage" },
+      { key: "areaRatio", label: "Area Ratio (A₂/A₁)", min: 1.5, max: 6, step: 0.5, unit: "×", default: 3, hint: "F₂ = F₁ × ratio, mechanical advantage" },
       { key: "inputForce", label: "Max Input Force (F₁)", min: 10, max: 100, step: 5, unit: "N", default: 48 },
     ],
   },

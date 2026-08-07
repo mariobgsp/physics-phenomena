@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const pendulumSimulation = () => {
   const p = {
     origin: { x: 0, y: 0 },
@@ -199,7 +200,7 @@ export const pendulumSimulation = () => {
         ctx.fill();
         ctx.shadowBlur = 0;
         ctx.fillStyle = 'rgba(52, 211, 153, 0.7)';
-        ctx.font = '10px Outfit';
+        ctx.font = "10px Space Grotesk Variable";
         ctx.fillText('v', x + vx * vScale + nx * 6, y + vy * vScale + ny * 6);
       }
       ctx.shadowBlur = 0;
@@ -212,13 +213,13 @@ export const pendulumSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(6, 13, 26, 0.7)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 235, 90, 10) ?? ctx.rect(14, 14, 235, 90);
+    fillRoundRect(ctx, 14, 14, 235, 90, 10);
     ctx.fill();
     ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillText(`θ: ${(p.angle * 180 / Math.PI).toFixed(2)}°`, 26, 36);
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillText(`ω: ${p.angleV.toFixed(4)} rad/s`, 26, 54);
     ctx.fillText(`T = 2π√(L/g) = ${T.toFixed(3)} s`, 26, 70);
     ctx.fillText(`E: ${energy.toFixed(4)} J`, 26, 86);

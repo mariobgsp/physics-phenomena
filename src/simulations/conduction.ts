@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const conductionSimulation = () => {
   const segments = 25;
   let temperatures = new Array(segments).fill(0);
@@ -50,7 +51,7 @@ export const conductionSimulation = () => {
     ctx.shadowBlur = 0;
 
     // Labels
-    ctx.font = 'bold 13px Outfit';
+    ctx.font = "bold 13px Space Grotesk Variable";
     ctx.fillStyle = '#ef4444';
     ctx.fillText('Heat Source (100°C)', startX - 140, height / 2 + 5);
     ctx.fillStyle = '#3b82f6';
@@ -71,12 +72,12 @@ export const conductionSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(7, 13, 24, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 64, 10) ?? ctx.rect(14, 14, 210, 64);
+    fillRoundRect(ctx, 14, 14, 210, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#ef4444';
     ctx.fillText('Thermal Conduction', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText('dq/dt = -kA (dT/dx)', 26, 52);
     ctx.fillText('Steady state gradient forming', 26, 68);

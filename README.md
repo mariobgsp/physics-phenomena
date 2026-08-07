@@ -66,10 +66,11 @@ Built using **React**, **TypeScript**, and **HTML5 Canvas**, every simulation ha
 
 ## 🛠️ Technology Stack
 
-- **Core**: React 18, TypeScript, Vite
+- **Core**: Next.js 16 (App Router, static export), React 19, TypeScript
 - **Rendering**: HTML5 Canvas API (2D Context)
 - **Styling**: Tailwind CSS, Vanilla CSS
 - **Animations**: Framer Motion (UI), Custom Canvas Physics (Simulation)
+- **Fonts**: Self-hosted Space Grotesk + JetBrains Mono (variable)
 - **Math**: KaTeX (for equations)
 
 ---
@@ -97,6 +98,12 @@ Built using **React**, **TypeScript**, and **HTML5 Canvas**, every simulation ha
 ### Building for Production
 ```bash
 npm run build
+```
+
+The site is configured for **static export** (`output: "export"`); the build emits a fully static site into `out/`, deployable to any static host (GitHub Pages, Netlify, etc.). Preview the export locally:
+
+```bash
+npm run preview
 ```
 
 ---

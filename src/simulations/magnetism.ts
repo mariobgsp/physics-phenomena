@@ -1,4 +1,5 @@
-export const electricFieldSimulation = () => {
+import { fillRoundRect } from './canvas-utils';
+export const magnetismSimulation = () => {
   const charges = [
     { x: 0, y: 0, q: 1, color: '#f87171' },
     { x: 0, y: 0, q: -1, color: '#60a5fa' },
@@ -78,7 +79,7 @@ export const electricFieldSimulation = () => {
 
       // Label
       ctx.fillStyle = '#fff';
-      ctx.font = 'bold 12px Outfit';
+      ctx.font = "bold 12px Space Grotesk Variable";
       ctx.textAlign = 'center';
       ctx.fillText(c.q > 0 ? '+' : '-', c.x, c.y + 4);
     });
@@ -87,12 +88,12 @@ export const electricFieldSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(7, 13, 24, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 64, 10) ?? ctx.rect(14, 14, 210, 64);
+    fillRoundRect(ctx, 14, 14, 210, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#f87171';
     ctx.fillText('Electric Dipole Field', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText('Coulomb\'s Law Visualization', 26, 52);
     ctx.fillText('E = kQ / r²', 26, 68);

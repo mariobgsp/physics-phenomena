@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const bernoulliSimulation = () => {
   const cfg = {
     neckRatio: 0.35, // 0.15 - 0.55 (how narrow the throat is, as fraction of wide radius)
@@ -17,7 +18,6 @@ export const bernoulliSimulation = () => {
 
   for (let i = 0; i < cfg.particleCount; i++) particles.push(initParticle(Math.random() * 800));
 
-  let waveTime = 0;
 
   const setParams = (params: Record<string, number>) => {
     if (params.neckRatio !== undefined) cfg.neckRatio = params.neckRatio;
@@ -66,7 +66,6 @@ export const bernoulliSimulation = () => {
   };
 
   const update = (deltaTime: number, width: number, _height: number) => {
-    waveTime += deltaTime;
     particles.forEach(p => {
       const v = getVelocity(p.x, width);
       const maxOffset = getMaxOffset(p.x, width);
@@ -201,7 +200,7 @@ export const bernoulliSimulation = () => {
       ctx.fillStyle = fGrad;
       ctx.fillRect(g.x - 7, cy - wideR - fluidH, 14, fluidH);
 
-      ctx.font = '10px Outfit';
+      ctx.font = "10px Space Grotesk Variable";
       ctx.textAlign = 'center';
       ctx.fillStyle = g.isFast ? '#f87171' : '#60a5fa';
       ctx.fillText(g.label, g.x, cy - wideR - tubeH - 6);
@@ -213,12 +212,12 @@ export const bernoulliSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(4, 6, 12, 0.85)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 300, 80, 10) ?? ctx.rect(14, 14, 300, 80);
+    fillRoundRect(ctx, 14, 14, 300, 80, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#60a5fa';
     ctx.fillText("Bernoulli's Principle", 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText(`A₁v₁ = A₂v₂ (continuity)`, 26, 50);
     ctx.fillText(`v₁=${cfg.flowSpeed.toFixed(0)}  v₂=${vNarrow.toFixed(0)} px/s`, 26, 64);

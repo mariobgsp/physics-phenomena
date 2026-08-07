@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const flowAroundObstacleSimulation = () => {
   const particles: { x: number; y: number; vx: number; vy: number; age: number }[] = [];
   const numParticles = 200;
@@ -73,12 +74,12 @@ export const flowAroundObstacleSimulation = () => {
     // Info
     ctx.fillStyle = 'rgba(7, 13, 24, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 64, 10) ?? ctx.rect(14, 14, 210, 64);
+    fillRoundRect(ctx, 14, 14, 210, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#38bdf8';
     ctx.fillText('Laminar & Turbulent Flow', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText('Re = ρvL / μ', 26, 52);
     ctx.fillText('Wake vortices forming behind', 26, 68);

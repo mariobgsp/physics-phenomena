@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const standingWavesSimulation = () => {
   let time = 0;
   const nodes = 5;
@@ -54,19 +55,19 @@ export const standingWavesSimulation = () => {
         const nx = padding + (i / nodes) * w;
         ctx.fillStyle = '#fff';
         ctx.beginPath(); ctx.arc(nx, midY, 4, 0, Math.PI * 2); ctx.fill();
-        ctx.font = '10px Outfit';
+        ctx.font = "10px Space Grotesk Variable";
         ctx.fillText('Node', nx - 12, midY + 20);
     }
 
     // Info panel
     ctx.fillStyle = 'rgba(7, 13, 24, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 64, 10) ?? ctx.rect(14, 14, 210, 64);
+    fillRoundRect(ctx, 14, 14, 210, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#818cf8';
     ctx.fillText('Standing Waves', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText(`Mode n = ${nodes}`, 26, 52);
     ctx.fillText('Harmonic Resonance', 26, 68);

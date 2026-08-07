@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const dopplerSimulation = () => {
   let time = 0;
   let sourceX = 0;
@@ -62,7 +63,7 @@ export const dopplerSimulation = () => {
     ctx.shadowBlur = 0;
 
     // Labels for Blue/Red shift
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#38bdf8';
     ctx.fillText('Higher Frequency (Blue Shift)', sourceX > width / 2 ? width - 240 : 26, height - 60);
     ctx.fillStyle = '#f87171';
@@ -71,12 +72,12 @@ export const dopplerSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(7, 13, 24, 0.8)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 210, 64, 10) ?? ctx.rect(14, 14, 210, 64);
+    fillRoundRect(ctx, 14, 14, 210, 64, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#38bdf8';
     ctx.fillText('Doppler Effect', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
     ctx.fillText('Source moving through medium', 26, 52);
     ctx.fillText(`v_source ≈ ${Math.abs(Math.cos(time * 0.8) * 80).toFixed(0)} px/s`, 26, 68);

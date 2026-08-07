@@ -1,3 +1,4 @@
+import { fillRoundRect } from './canvas-utils';
 export const lorentzSimulation = () => {
   let time = 0;
   const cfg = {
@@ -63,7 +64,7 @@ export const lorentzSimulation = () => {
     }
 
     ctx.fillStyle = 'rgba(59, 130, 246, 0.5)';
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillText('B ⊙ (out of page)', width - 170, height - 20);
 
     // Cyclotron radius indicator
@@ -152,7 +153,7 @@ export const lorentzSimulation = () => {
     ctx.shadowBlur = 0;
 
     ctx.fillStyle = '#fff';
-    ctx.font = '10px Outfit';
+    ctx.font = "10px Space Grotesk Variable";
     ctx.textAlign = 'center';
     ctx.fillText(cfg.charge > 0 ? 'e⁻' : 'e⁺', px, py - 14);
     ctx.textAlign = 'left';
@@ -160,12 +161,12 @@ export const lorentzSimulation = () => {
     // Info panel
     ctx.fillStyle = 'rgba(5, 10, 20, 0.82)';
     ctx.beginPath();
-    (ctx as any).roundRect?.(14, 14, 260, 100, 10) ?? ctx.rect(14, 14, 260, 100);
+    fillRoundRect(ctx, 14, 14, 260, 100, 10);
     ctx.fill();
-    ctx.font = 'bold 12px Outfit';
+    ctx.font = "bold 12px Space Grotesk Variable";
     ctx.fillStyle = '#f87171';
     ctx.fillText('Lorentz Force (Cyclotron)', 26, 34);
-    ctx.font = '11px Outfit';
+    ctx.font = "11px Space Grotesk Variable";
     ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
     ctx.fillText(`F = q(E + v×B)`, 26, 50);
     ctx.fillText(`r = mv/qB = v/ω = ${r.toFixed(1)} px`, 26, 66);
